@@ -1,0 +1,11 @@
+.fc-wrap{margin:18px 0 6px;padding:14px 10px;border:1px solid rgba(224,168,0,.45);border-radius:16px;background:rgba(127,127,127,.07);color:inherit}
+.fc-h{font-weight:800;font-size:17px;margin-bottom:8px}
+.fc-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin-bottom:6px;font-weight:700}
+.fc-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.fc-wrap svg{width:100%;height:auto;display:block;direction:ltr}
+.fc-t{fill:rgba(127,127,127,.22)}
+.fc-l{fill:currentColor;font:700 11px Cairo,sans-serif;opacity:.75}
+.fc-v{fill:currentColor;font:600 11px Cairo,sans-serif;opacity:.8}
+.fc-w{font-weight:900;opacity:1}
+.fc-sum{margin-top:8px;font-weight:800;font-size:14px;text-align:center}
+.fc-n{margin-top:4px;font-size:11px;opacity:.6;text-align:center}

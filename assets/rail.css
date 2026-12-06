@@ -1,0 +1,84 @@
+/* right-edge drawer nav (staging experiment, mobile only) */
+@media (max-width:560px){
+  body.ux3 .ahly-bnav{
+    position:fixed!important;left:auto!important;right:0!important;
+    top:50%!important;bottom:auto!important;
+    transform:translate(105%,-50%)!important;
+    width:74px!important;height:auto!important;display:flex!important;
+    flex-direction:column!important;align-items:center!important;gap:2px!important;
+    padding:8px 5px!important;border-radius:16px 0 0 16px!important;
+    background:rgba(255,255,255,.97)!important;
+    border:1px solid rgba(24,14,18,.12)!important;border-right:0!important;
+    box-shadow:-8px 0 26px rgba(60,10,20,.18)!important;z-index:80!important;
+    transition:transform .22s cubic-bezier(.32,.72,0,1)!important;
+    visibility:visible!important;opacity:1!important;
+  }
+  body.ux3.rail-open .ahly-bnav{transform:translate(0,-50%)!important}
+  body.ux3.dark .ahly-bnav{background:rgba(26,12,16,.97)!important;border-color:rgba(255,255,255,.12)!important}
+  body.ux3 .ahly-bnav-btn{
+    display:flex!important;flex-direction:column!important;align-items:center!important;
+    justify-content:center!important;width:64px!important;height:48px!important;
+    gap:2px!important;font-size:11px!important;line-height:1.1!important;
+    border-radius:12px!important;padding:0!important;background:transparent!important;
+    color:#3a2c30!important;
+  }
+  body.ux3 .ahly-bnav-btn svg{width:19px!important;height:19px!important}
+  body.ux3 .ahly-bnav-btn span,body.ux3 .ahly-bnav-btn b{font-size:11px!important;line-height:1.05!important}
+  body.ux3.dark .ahly-bnav-btn{color:#e9dcdd!important}
+  /* discoverable handle on the right edge */
+  body.ux3 .ahly-rail-handle{
+    position:fixed;right:0;top:50%;transform:translateY(-50%);
+    width:20px;height:64px;border:0;border-radius:12px 0 0 12px;
+    background:linear-gradient(180deg,#c8102e,#8f0c1e);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:-4px 0 14px rgba(60,10,20,.28);z-index:81;padding:0;
+    transition:opacity .18s;
+  }
+  body.ux3 .ahly-rail-handle::before{content:"";width:3px;height:22px;border-radius:2px;background:rgba(255,255,255,.85);box-shadow:0 6px 0 rgba(255,255,255,.55),0 -6px 0 rgba(255,255,255,.55)}
+  body.ux3.rail-open .ahly-rail-handle{opacity:0;pointer-events:none}
+  body.ux3 .ahly-rail-scrim{
+    position:fixed;inset:0;background:rgba(20,6,10,.34);z-index:79;
+    opacity:0;pointer-events:none;transition:opacity .2s;
+  }
+  body.ux3.rail-open .ahly-rail-scrim{opacity:1;pointer-events:auto}
+  /* content keeps full width */
+  body.ux3 .ahly-content{padding-right:0!important;padding-left:0!important}
+  body.ux3 .ab-fab{right:auto!important;left:10px!important;bottom:20px!important}
+}
+@media (max-width:560px){
+  [data-theme="dark"] .ahly-bnav,body.dark .ahly-bnav{background:rgba(26,12,16,.97)!important;border-color:rgba(255,255,255,.12)!important}
+  [data-theme="dark"] .ahly-bnav-btn,body.dark .ahly-bnav-btn{color:#e9dcdd!important}
+}
+@media (max-width:560px){
+  body .ahly-bnav.rail-dark{background:rgba(26,12,16,.97)!important;border-color:rgba(255,255,255,.12)!important}
+  body .ahly-bnav.rail-dark .ahly-bnav-btn{color:#e9dcdd!important}
+  /* first-time coach mark */
+  .ahly-coach{position:fixed;inset:0;z-index:95;background:transparent;font-family:inherit}
+  .ahly-coach-hole{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 0 2px rgba(255,255,255,.55);animation:ahlyCoachPulse 1.8s ease-in-out infinite}
+  .ahly-coach-tip{position:absolute;background:#fff;color:#231016;padding:11px 13px;border-radius:14px;font-size:12.5px;line-height:1.65;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:200px;direction:rtl;text-align:right}
+  .ahly-coach-tip b{display:block;font-size:13px;margin-bottom:2px}
+  .ahly-coach-tip small{display:block;margin-top:6px;color:#7a666b;font-size:10.5px}
+  body.dark .ahly-coach-tip,[data-theme="dark"] .ahly-coach-tip{background:#2a1418;color:#f5edeb;box-shadow:0 12px 30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.09)}
+  body.dark .ahly-coach-tip small,[data-theme="dark"] .ahly-coach-tip small{color:#bda7ab}
+  @keyframes ahlyCoachPulse{0%,100%{box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 0 2px rgba(255,255,255,.5)}50%{box-shadow:0 0 0 9999px rgba(0,0,0,.72),0 0 0 6px rgba(255,255,255,.28)}}
+}
+
+@media (max-width:560px){
+  /* active item: red instead of yellow */
+  body.ux3 .ahly-bnav-btn[aria-pressed="true"]{color:#c8102e!important;background:rgba(200,16,46,.09)!important}
+  body.ux3 .ahly-bnav-btn[aria-pressed="true"]::after{background:#c8102e!important;box-shadow:0 0 8px rgba(200,16,46,.75)!important}
+  body.ux3 .ahly-bnav-btn[aria-pressed="true"] span{font-weight:800!important}
+  body.ux3.dark .ahly-bnav-btn[aria-pressed="true"],[data-theme="dark"] .ahly-bnav-btn[aria-pressed="true"]{color:#ff6274!important;background:rgba(200,16,46,.2)!important}
+  body.ux3.dark .ahly-bnav-btn[aria-pressed="true"]::after,[data-theme="dark"] .ahly-bnav-btn[aria-pressed="true"]::after{background:#ff6274!important;box-shadow:0 0 8px rgba(255,98,116,.8)!important}
+  /* roomier list: no clipping, no scrollbar unless the screen is really short */
+  body.ux3 .ahly-bnav{gap:5px!important;padding:10px 5px!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-width:none!important}
+  body.ux3 .ahly-bnav::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+  body.ux3 .ahly-bnav-btn{flex:0 0 auto!important;height:auto!important;min-height:50px!important;padding:5px 0!important;overflow:visible!important}
+  body.ux3 .ahly-bnav-btn span,body.ux3 .ahly-bnav-btn b{white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;max-width:none!important}
+}
+@media (max-width:560px) and (max-height:680px){
+  body.ux3 .ahly-bnav{gap:3px!important;padding:8px 5px!important}
+  body.ux3 .ahly-bnav-btn{min-height:44px!important}
+  body.ux3 .ahly-bnav-btn svg{width:17px!important;height:17px!important}
+  body.ux3 .ahly-bnav-btn span,body.ux3 .ahly-bnav-btn b{font-size:9px!important}
+}

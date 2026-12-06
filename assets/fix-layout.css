@@ -1,0 +1,20 @@
+/* fix-layout · 2026-12-05 · slim hero + two columns on desktop.
+   The home order itself is set by fix-layout.js. */
+
+/* 1) slim hero: keep the eagle and the title, drop the duplicate match strip
+      (the match card below carries the same information). */
+header.ahly-hero2{height:auto!important;min-height:0!important;padding:12px 16px 14px!important}
+header.ahly-hero2 .ahly-hero2-img,
+header.ahly-hero2 .ahly-hero2-shade{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+header.ahly-hero2 .ahly-strip{display:none!important}
+header.ahly-hero2 .ahly-hero2-main{padding:6px 0 0!important;gap:12px!important}
+header.ahly-hero2 .ahly-crest2{width:64px!important;height:66px!important}
+header.ahly-hero2 .ahly-title2{font-size:24px!important;line-height:1.25!important}
+header.ahly-hero2 .ahly-sub2{font-size:12px!important;line-height:1.4!important}
+
+/* 2) two columns from 1024px. Multi-column keeps the reading order the JS sets
+      and lets each card stay whole, so no artificial gaps between cards. */
+@media (min-width:1024px){
+  section.ahly-home{display:block!important;columns:2!important;column-gap:16px!important;column-fill:balance!important}
+  section.ahly-home > *{break-inside:avoid!important;-webkit-column-break-inside:avoid!important;margin-bottom:14px!important}
+}

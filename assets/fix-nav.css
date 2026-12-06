@@ -1,0 +1,38 @@
+/* 2026-12-05: mobile section nav (.ahly-bnav) at <=560px is a right-edge rail.
+   Its opener, .ahly-rail-handle, is meant to be a fixed tab on the screen edge, but on
+   the live page its position:fixed from rail.css does not take effect: the computed
+   position is relative, so top:50% resolves against the 5900px-tall document and the
+   handle parks itself at the very bottom of the page (y~5825). A visitor at the top
+   never sees the only opener, so the sections look missing on a phone.
+   This file pins the handle to the screen edge from first paint and leaves the rail,
+   the scrim, the open/close JS and the edge-swipe gesture untouched.
+   Placement: right edge, vertically centred, 14px wide so it sits in the 12px page
+   gutter and covers no content; z-index above the scrim and the bot FAB (bottom-left). */
+@media (max-width:560px){
+  body.ux3 .ahly-rail-handle{
+    position:fixed!important;
+    top:50%!important;right:0!important;bottom:auto!important;left:auto!important;
+    transform:translateY(-50%)!important;
+    width:14px!important;height:72px!important;padding:0!important;border:0!important;
+    border-radius:10px 0 0 10px!important;
+    background:#170a0e!important;
+    border-left:2px solid #c8102e!important;
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    box-shadow:-4px 0 16px rgba(0,0,0,.4)!important;
+    z-index:82!important;opacity:1!important;pointer-events:auto!important;
+  }
+  body.ux3 .ahly-rail-handle::before{
+    content:"";width:3px;height:22px;border-radius:2px;background:rgba(255,255,255,.9);
+    box-shadow:0 6px 0 rgba(255,255,255,.6),0 -6px 0 rgba(255,255,255,.6);
+  }
+  body.ux3.rail-open .ahly-rail-handle{opacity:0!important;pointer-events:none!important}
+  /* panel keeps its rail.css look; just keep it above the FAB and the scrim below it */
+  body.ux3 .ahly-bnav{
+    z-index:80!important;
+    max-height:calc(100vh - 16px)!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  body.ux3 .ahly-rail-scrim{z-index:79!important}
+}

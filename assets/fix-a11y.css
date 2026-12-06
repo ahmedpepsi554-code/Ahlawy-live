@@ -1,0 +1,5 @@
+/* fix-a11y · 2026-12-05 */
+.ux-more{display:-webkit-box!important;-webkit-line-clamp:1!important;-webkit-box-orient:vertical!important;overflow:hidden!important}
+.ux-more.is-open{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important}
+.ux-more-btn{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0 2px;background:none;border:0;color:#c8102e;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+body.ux3 .ahly-page[data-theme=dark] .ux-more-btn,body.ux3 .ahly-page:not([data-theme=light]) .ux-more-btn{color:#ff9aa6}

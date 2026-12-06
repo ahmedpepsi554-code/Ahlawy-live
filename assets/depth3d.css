@@ -1,0 +1,460 @@
+/* 3D surface treatment for cards & tables (staging experiment, v2: stronger dark) */
+html,body{
+  --d3-g1:#ffffff; --d3-g2:#fdf8f7; --d3-g3:#f6eaea;
+  --d3-top:rgba(255,255,255,.95); --d3-bot:rgba(200,16,46,.06);
+  --d3-sh1:rgba(92,14,26,.34); --d3-sh2:rgba(92,14,26,.07);
+  --d3-edge:transparent;
+  --d3r-g1:#ffffff; --d3r-g2:#fbf4f3; --d3r-g3:#f7eeed;
+  --d3r-top:rgba(255,255,255,.9); --d3r-bot:rgba(200,16,46,.045);
+  --d3r-sh:rgba(92,14,26,.07);
+}
+body.dark,html[data-theme="dark"],body[data-theme="dark"],.ahly-page[data-theme="dark"]{
+  --d3-g1:#452c31; --d3-g2:#2a1a1d; --d3-g3:#1a1012;
+  --d3-top:rgba(255,255,255,.30); --d3-bot:rgba(0,0,0,.70);
+  --d3-sh1:rgba(0,0,0,.95); --d3-sh2:rgba(0,0,0,.60);
+  --d3-edge:rgba(255,120,138,.20);
+  --d3r-g1:#38242a; --d3r-g2:#241619; --d3r-g3:#1b1113;
+  --d3r-top:rgba(255,255,255,.16); --d3r-bot:rgba(0,0,0,.60);
+  --d3r-sh:rgba(0,0,0,.55);
+}
+body .ahly-hcard,body .ahly-item,body .ahly-match,body .ahly-opp,body .ahly-numbers,
+body .ahly-season,body .ahly-msum,body .ahly-top,body .ahly-toolbar,body .ahly-abswrap,
+body .ahly-table-wrap,body .ahly-table-scroll,body .ahly-numtile,body .ahly-mlineups,
+body .ft-card{
+  background-image:linear-gradient(180deg,var(--d3-g1) 0%,var(--d3-g2) 52%,var(--d3-g3) 100%)!important;
+  box-shadow:
+    inset 0 0 0 1px var(--d3-edge),
+    inset 0 1px 0 var(--d3-top),
+    inset 0 -1px 0 var(--d3-bot),
+    0 10px 22px -14px var(--d3-sh1),
+    0 2px 4px var(--d3-sh2)!important;
+}
+body .ahly-absrow,body .ahly-hrec-cell,body .r2-tile,
+body .ahly-table tbody tr,body .ahly-table thead tr{
+  background-image:linear-gradient(180deg,var(--d3r-g1) 0%,var(--d3r-g2) 60%,var(--d3r-g3) 100%)!important;
+  box-shadow:inset 0 1px 0 var(--d3r-top),inset 0 -1px 0 var(--d3r-bot),0 2px 5px -2px var(--d3r-sh)!important;
+}
+body .ahly-table tbody tr.is-ahly{
+  background-image:linear-gradient(180deg,rgba(200,16,46,.14) 0%,rgba(200,16,46,.07) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(200,16,46,.18),0 3px 8px -3px rgba(92,14,26,.35)!important;
+}
+body.dark .ahly-table tbody tr.is-ahly,html[data-theme="dark"] .ahly-table tbody tr.is-ahly{
+  background-image:linear-gradient(180deg,rgba(200,16,46,.42) 0%,rgba(200,16,46,.20) 100%)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.55),0 3px 8px -3px rgba(0,0,0,.7)!important;
+}
+
+/* next-match action buttons: make them read as real buttons on the red hero (both themes) */
+body.ux3 .ahly-hnext .ahly-actions{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:8px!important;margin-top:12px!important;flex-wrap:nowrap!important;align-items:stretch!important;
+}
+body.ux3 .ahly-hnext .ahly-act{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;width:100%!important;min-height:60px!important;
+  padding:8px 4px!important;border-radius:14px!important;
+  background:#fff!important;color:#b00d26!important;border:1px solid rgba(255,255,255,.8)!important;
+  font-size:11.5px!important;font-weight:800!important;line-height:1.2!important;text-align:center!important;
+  white-space:normal!important;align-self:stretch!important;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 0 rgba(0,0,0,.07)!important;
+  transition:transform .08s ease,background .15s ease;
+}
+body.ux3 .ahly-hnext .ahly-act svg{width:16px!important;height:16px!important;opacity:.95;flex:none!important}
+body.ux3 .ahly-hnext .ahly-act:hover{background:#fff6f7!important}
+body.ux3 .ahly-hnext .ahly-act:active{transform:translateY(1px)}
+body.ux3 .ahly-hnext .ahly-act:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body.ux3 .ahly-page[data-theme="dark"] .ahly-hnext .ahly-act{
+  background:#fbf3f4!important;color:#a80c24!important;border-color:rgba(0,0,0,.35)!important;
+  box-shadow:0 8px 18px -8px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(0,0,0,.12)!important;
+}
+
+/* small tiles nested inside light cards: give them a real surface so they don't wash out */
+body .ahly-hrec-cell{
+  background-image:linear-gradient(180deg,#ffffff 0%,#fdf3f4 100%)!important;
+  border:1px solid rgba(200,16,46,.26)!important;
+  box-shadow:0 4px 10px -6px rgba(92,14,26,.45),inset 0 1px 0 #fff!important;
+}
+body .ahly-hrec-cell b{font-size:19px!important}
+body .ahly-hrec-cell em{opacity:.92!important;font-weight:800!important}
+body .ahly-hrec-cell.is-win{background-image:linear-gradient(180deg,#ffffff 0%,#eaf7ee 100%)!important;border-color:rgba(18,125,60,.42)!important}
+body .ahly-hrec-cell.is-win b{color:#0f7a3a!important}
+body .ahly-hrec-cell.is-draw{background-image:linear-gradient(180deg,#ffffff 0%,#fdf6e6 100%)!important;border-color:rgba(160,110,10,.40)!important}
+body .ahly-hrec-cell.is-draw b{color:#8a6100!important}
+body .ahly-hrec-cell.is-loss{background-image:linear-gradient(180deg,#ffffff 0%,#fdeef0 100%)!important;border-color:rgba(200,16,46,.42)!important}
+body .ahly-hrec-cell.is-loss b{color:#b00d26!important}
+
+body .ahly-l5-item{
+  background-image:linear-gradient(180deg,#ffffff 0%,#fdf4f5 100%)!important;
+  border:1px solid rgba(200,16,46,.20)!important;
+  box-shadow:0 3px 7px -4px rgba(92,14,26,.40),inset 0 1px 0 #fff!important;
+}
+body .ahly-absrow{border-color:rgba(200,16,46,.18)!important}
+
+/* dark theme counterparts */
+body .ahly-page[data-theme="dark"] .ahly-hrec-cell{
+  background-image:linear-gradient(180deg,#3b2429 0%,#251618 100%)!important;
+  border-color:rgba(255,120,138,.34)!important;
+  box-shadow:0 5px 12px -7px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-hrec-cell.is-win{background-image:linear-gradient(180deg,#1f3a2a 0%,#15251c 100%)!important;border-color:rgba(94,224,138,.38)!important}
+body .ahly-page[data-theme="dark"] .ahly-hrec-cell.is-win b{color:#5ee08a!important}
+body .ahly-page[data-theme="dark"] .ahly-hrec-cell.is-draw{background-image:linear-gradient(180deg,#3a3220 0%,#241f14 100%)!important;border-color:rgba(232,192,90,.36)!important}
+body .ahly-page[data-theme="dark"] .ahly-hrec-cell.is-draw b{color:#f0cd6a!important}
+body .ahly-page[data-theme="dark"] .ahly-hrec-cell.is-loss{background-image:linear-gradient(180deg,#40232a 0%,#271417 100%)!important;border-color:rgba(255,98,116,.40)!important}
+body .ahly-page[data-theme="dark"] .ahly-hrec-cell.is-loss b{color:#ff6274!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item{
+  background-image:linear-gradient(180deg,#38232a 0%,#241618 100%)!important;
+  border-color:rgba(255,120,138,.28)!important;
+  box-shadow:0 4px 9px -5px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-absrow{border-color:rgba(255,120,138,.22)!important}
+
+/* ---- round 2: audit fixes + approved proposals (staging) ---- */
+
+/* (1) stat tiles: stronger surface in light, readable numbers both themes */
+body .ahly-numtile{
+  background-image:linear-gradient(180deg,#ffffff 0%,#fdf3f4 100%)!important;
+  border:1px solid rgba(200,16,46,.22)!important;
+  box-shadow:0 4px 10px -6px rgba(92,14,26,.40),inset 0 1px 0 #fff!important;
+}
+body .ahly-numtile-value{font-size:22px!important;color:#b00d26!important}
+body .ahly-numtile-label{opacity:.92!important;font-weight:800!important}
+body .ahly-numtile-sub{opacity:.72!important}
+body .ahly-page[data-theme="dark"] .ahly-numtile{
+  background-image:linear-gradient(180deg,#3b2429 0%,#251618 100%)!important;
+  border-color:rgba(255,120,138,.30)!important;
+  box-shadow:0 5px 12px -7px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14)!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-numtile-value{color:#ff8a97!important}
+body .ahly-page[data-theme="dark"] .ahly-numtile-label{opacity:.95!important}
+
+/* (2) table: uniform row height, long team names fit inside instead of stretching rows */
+body .ahly-table tbody tr{height:46px!important}
+body .ahly-table td{vertical-align:middle!important}
+
+/* (3) depth inside the next-match card, without hiding the content */
+body .ahly-hnext .ahly-cd-cell{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.20) 0%,rgba(0,0,0,.42) 100%)!important;
+  border:1px solid rgba(255,255,255,.20)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -6px rgba(0,0,0,.55)!important;
+}
+body .ahly-hnext .ahly-mm-cell{
+  background-image:linear-gradient(180deg,#ffffff 0%,#f7e6e8 100%)!important;
+  border:1px solid rgba(200,16,46,.20)!important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 10px -7px rgba(92,14,26,.55)!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-hnext .ahly-mm-cell{
+  background-image:linear-gradient(180deg,#fdf7f8 0%,#f0dcdf 100%)!important;
+  border-color:rgba(0,0,0,.35)!important;
+  box-shadow:inset 0 1px 0 #fff,0 5px 12px -7px rgba(0,0,0,.85)!important;
+}
+
+/* (4) "new since last visit" banner: dark surface in dark theme */
+body .ahly-page[data-theme="dark"] .ahly-newbanner{
+  background-image:linear-gradient(180deg,#3b2429 0%,#251618 100%)!important;
+  color:#f5e7e8!important;
+  border:1px solid rgba(255,120,138,.28)!important;
+  box-shadow:0 6px 14px -8px rgba(0,0,0,.85)!important;
+}
+
+/* (5) proposal 1: numbers carry their meaning everywhere (last-5 chips + result badge) */
+body .ahly-l5-item.is-win b,body .ahly-l5-item.is-win{color:#0f7a3a!important}
+body .ahly-l5-item.is-draw b,body .ahly-l5-item.is-draw{color:#8a6100!important}
+body .ahly-l5-item.is-loss b,body .ahly-l5-item.is-loss{color:#b00d26!important}
+body .ahly-res-badge.is-win{color:#0f7a3a!important;border-color:rgba(18,125,60,.55)!important}
+body .ahly-res-badge.is-draw{color:#8a6100!important;border-color:rgba(160,110,10,.55)!important}
+body .ahly-res-badge.is-loss{color:#b00d26!important;border-color:rgba(200,16,46,.55)!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-win b,body .ahly-page[data-theme="dark"] .ahly-l5-item.is-win{color:#5ee08a!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-draw b,body .ahly-page[data-theme="dark"] .ahly-l5-item.is-draw{color:#f0cd6a!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-loss b,body .ahly-page[data-theme="dark"] .ahly-l5-item.is-loss{color:#ff6274!important}
+body .ahly-page[data-theme="dark"] .ahly-res-badge.is-win{color:#5ee08a!important;border-color:rgba(94,224,138,.6)!important}
+body .ahly-page[data-theme="dark"] .ahly-res-badge.is-draw{color:#f0cd6a!important;border-color:rgba(232,192,90,.6)!important}
+body .ahly-page[data-theme="dark"] .ahly-res-badge.is-loss{color:#ff6274!important;border-color:rgba(255,98,116,.6)!important}
+
+/* (6) proposal 2: club-colour edge on the next-match card */
+body .ahly-hnext{position:relative!important;overflow:hidden!important}
+body .ahly-hnext::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#c8102e 0%,#ffd45c 50%,#c8102e 100%);
+  border-radius:14px 14px 0 0;pointer-events:none;
+}
+
+/* (7) proposal 5: light glass on the sticky top bar and bottom nav */
+body .ahly-top{
+  background-image:none!important;
+  background-color:rgba(255,255,255,.72)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.2)!important;
+  backdrop-filter:blur(12px) saturate(1.2)!important;
+  box-shadow:0 6px 16px -12px rgba(92,14,26,.55),inset 0 -1px 0 rgba(200,16,46,.10)!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-top{
+  background-color:rgba(24,12,15,.72)!important;
+  box-shadow:0 6px 16px -12px rgba(0,0,0,.9),inset 0 -1px 0 rgba(255,120,138,.14)!important;
+}
+body .ahly-bnav{
+  background-color:rgba(255,255,255,.92)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.2)!important;
+  backdrop-filter:blur(12px) saturate(1.2)!important;
+}
+body.dark .ahly-bnav,body .ahly-page[data-theme="dark"] .ahly-bnav{
+  background-color:rgba(24,12,15,.92)!important;
+}
+body .ahly-bnav{
+  box-shadow:0 10px 30px -14px rgba(92,14,26,.55),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-bnav{
+  box-shadow:0 12px 34px -14px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,120,138,.16)!important;
+}
+
+/* ---- last-5 strip: clean equal chips in one row (both themes) ---- */
+body .ahly-l5{
+  display:grid!important;grid-template-columns:auto repeat(5,minmax(0,1fr))!important;
+  align-items:stretch!important;flex-wrap:nowrap!important;gap:6px!important;padding:7px 8px!important;
+  overflow:visible!important;
+}
+body .ahly-l5-label{align-self:center!important;font-size:10.5px!important;opacity:.85!important}
+body .ahly-l5-item{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:1px!important;min-width:0!important;flex:none!important;font-size:11px!important;
+  padding:4px 2px!important;border-radius:10px!important;
+  background-image:linear-gradient(180deg,#ffffff 0%,#fdf4f5 100%)!important;
+  border:1px solid rgba(200,16,46,.22)!important;
+  box-shadow:inset 0 1px 0 #fff,0 2px 5px -3px rgba(92,14,26,.50)!important;
+}
+body .ahly-l5-item b{
+  font-size:10px!important;line-height:1!important;font-weight:800!important;
+  border:0!important;background:none!important;border-radius:0!important;width:auto!important;height:auto!important;padding:0!important;
+}
+body .ahly-l5-item em{
+  font-style:normal!important;font-size:13px!important;font-weight:900!important;line-height:1.1!important;
+  color:#1b0c0e!important;letter-spacing:-.2px!important;direction:ltr!important;unicode-bidi:isolate!important;
+}
+body .ahly-l5-item small{display:none!important}
+body .ahly-l5-item.is-win{background-image:linear-gradient(180deg,#ffffff 0%,#e9f7ee 100%)!important;border-color:rgba(18,125,60,.36)!important}
+body .ahly-l5-item.is-win b{color:#0f7a3a!important}
+body .ahly-l5-item.is-draw{background-image:linear-gradient(180deg,#ffffff 0%,#fdf5e3 100%)!important;border-color:rgba(160,110,10,.36)!important}
+body .ahly-l5-item.is-draw b{color:#8a6100!important}
+body .ahly-l5-item.is-loss{background-image:linear-gradient(180deg,#ffffff 0%,#fdecee 100%)!important;border-color:rgba(200,16,46,.36)!important}
+body .ahly-l5-item.is-loss b{color:#b00d26!important}
+
+body .ahly-page[data-theme="dark"] .ahly-l5-item{
+  background-image:linear-gradient(180deg,#38232a 0%,#241618 100%)!important;
+  border-color:rgba(255,120,138,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 7px -4px rgba(0,0,0,.8)!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-l5-item em{color:#f5edeb!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-win{background-image:linear-gradient(180deg,#1f3a2a 0%,#15251c 100%)!important;border-color:rgba(94,224,138,.40)!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-win b{color:#5ee08a!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-draw{background-image:linear-gradient(180deg,#3a3220 0%,#241f14 100%)!important;border-color:rgba(232,192,90,.38)!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-draw b{color:#f0cd6a!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-loss{background-image:linear-gradient(180deg,#40232a 0%,#271417 100%)!important;border-color:rgba(255,98,116,.42)!important}
+body .ahly-page[data-theme="dark"] .ahly-l5-item.is-loss b{color:#ff6274!important}
+
+/* ===== site-wide consistency pass (cards / pills / inputs / tables) ===== */
+body .ahly-player,body .ahly-absrow,body .ahly-hcard.r2-card,body .ahly-numbers,body .r2-card{
+  border:1px solid rgba(200,16,46,.20)!important;
+  background-image:linear-gradient(180deg,#ffffff 0%,#fdf4f5 100%)!important;
+  box-shadow:0 3px 10px -8px rgba(92,14,26,.55),inset 0 1px 0 #fff!important;
+  border-radius:14px!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-player,body .ahly-page[data-theme="dark"] .ahly-absrow,
+body .ahly-page[data-theme="dark"] .ahly-hcard.r2-card,body .ahly-page[data-theme="dark"] .ahly-numbers,
+body .ahly-page[data-theme="dark"] .r2-card{
+  border-color:rgba(255,120,138,.26)!important;
+  background-image:linear-gradient(180deg,#38232a 0%,#241618 100%)!important;
+  box-shadow:0 4px 12px -8px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.10)!important;
+}
+
+/* pills: keep their own colour, just give every one the same definition */
+body .ux6-pl,body .ahly-chip,body .ahly-pos,body .ahly-av-chip,body .r2-pill{
+  border:1px solid rgba(200,16,46,.20)!important;
+}
+body .ahly-page[data-theme="dark"] .ux6-pl,body .ahly-page[data-theme="dark"] .ahly-chip,
+body .ahly-page[data-theme="dark"] .ahly-pos,body .ahly-page[data-theme="dark"] .ahly-av-chip,
+body .ahly-page[data-theme="dark"] .r2-pill{
+  border-color:rgba(255,120,138,.22)!important;
+}
+body .ahly-pos.is-DF,body .ahly-pos.is-MF{background-color:rgba(200,16,46,.10)!important;color:#8d1425!important}
+body .ahly-page[data-theme="dark"] .ahly-pos.is-DF,body .ahly-page[data-theme="dark"] .ahly-pos.is-MF{
+  background-color:rgba(255,120,138,.16)!important;color:#ffb9c2!important;
+}
+
+/* inputs */
+body .ahly-search,body .ahly-source-select{
+  border:1px solid rgba(200,16,46,.22)!important;background-color:#fff!important;border-radius:12px!important;
+}
+body .ahly-page[data-theme="dark"] .ahly-search,body .ahly-page[data-theme="dark"] .ahly-source-select{
+  border-color:rgba(255,120,138,.24)!important;background-color:#241618!important;color:#f5edeb!important;
+}
+
+/* tables: fit 390 without sideways scroll, aligned figures */
+
+/* one title scale */
+body .ahly-section-title{font-size:20px!important;line-height:1.25!important}
+body .ahly-hcard.r2-det{padding:12px 8px!important}
+body .r2-table{font-size:10.5px!important;font-variant-numeric:tabular-nums!important}
+body .r2-table th,body .r2-table td{padding:3px 2px!important}
+body .ahly-hero2{overflow:hidden!important}
+body .r2-table{table-layout:fixed!important}
+body .r2-table th,body .r2-table td{white-space:normal!important;line-height:1.2!important;overflow-wrap:anywhere!important;padding:3px 2px!important}
+body .r2-table th:nth-child(1),body .r2-table td:nth-child(1){width:22%!important}
+body .r2-table th:nth-child(2),body .r2-table td:nth-child(2){width:15%!important}
+body .r2-table th:nth-child(3),body .r2-table td:nth-child(3){width:26%!important}
+body .r2-table th:nth-child(4),body .r2-table td:nth-child(4){width:20%!important}
+body .r2-table th:nth-child(5),body .r2-table td:nth-child(5){width:17%!important}
+body .r2-table th,body .r2-table td{padding:3px 1px!important}
+body .r2-table thead th{white-space:normal!important;word-break:break-word!important}
+body .r2-table th:nth-child(5),body .r2-table td:nth-child(5){white-space:normal!important}
+body .ahly-page .ahly-table-scroll table.r2-table thead tr>th,body .ahly-page .ahly-table-scroll table.r2-table tbody tr>td{white-space:normal!important;word-break:break-word!important;overflow-wrap:anywhere!important;padding-left:2px!important;padding-right:2px!important}
+body .ahly-cd-cell{min-width:0!important;padding-left:2px!important;padding-right:2px!important}
+/* ---- unified type scale (staging) ---- */
+body .ahly-l5-label,body .ahly-mm-label,body .ahly-numtile-label,body .ahly-msum-label,body .ahly-cat-tag,body .r2-tag,body .ahly-badge,body .ahly-numtile-sub,body .ahly-msum-sub{font-size:11px!important;line-height:1.35!important}
+body .ahly-ticker-item small,body .ahly-match-comp,body .ahly-ago,body .ahly-section-count,body .ahly-sourcebox-label,body .ahly-fineprint,body .ahly-clock-date{font-size:12px!important;line-height:1.4!important}
+body .ahly-season-val,body .ahly-act,body .ahly-hnext-label,body .ahly-mm-val,body .ahly-absreason,body .ahly-hcard-sub,body .ahly-cmp-sub,body .ahly-hcard-label,body .ahly-season-label,body .ahly-link-btn,body .ahly-chip,body .ahly-ticker-title{font-size:13px!important;line-height:1.45!important}
+body .ahly-item-title,body .ahly-top-title{font-size:16px!important;line-height:1.5!important}
+body .ahly-htop-title{font-size:15px!important;line-height:1.45!important}
+body .ahly-section-title{font-size:18px!important;line-height:1.4!important}
+body .ahly-title2{font-size:22px!important;line-height:1.35!important}
+body .ahly-top-rank{font-size:13px!important}
+body .ahly-msum-value,body .ahly-numtile-value{font-size:22px!important;line-height:1.2!important}
+body .r2-table td,body .r2-table th{font-size:12px!important}
+body .r2-table th{font-size:11.5px!important}
+/* ---- drawer / side nav opacity ---- */
+body .ahly-bnav{background:rgba(255,255,255,0.92)!important;box-shadow:0 10px 30px rgba(90,10,20,0.18)!important}
+body .ahly-page[data-theme="dark"] .ahly-bnav{background:rgba(24,12,15,0.92)!important;box-shadow:0 10px 30px rgba(0,0,0,0.55)!important}
+body .ahly-page[data-theme="light"] .ahly-bnav,body .ahly-page .ahly-bnav{background:rgba(255,255,255,0.92)!important}
+body .ahly-l5-item b,body .ahly-hrec-cell em{font-size:11px!important}
+body .ahly-absname{font-size:13px!important}
+body .ahly-season-note{font-size:12px!important}
+body .ahly-scope-note{display:block;margin-top:3px;font-size:11px!important;font-weight:700;color:#9b6b72!important}
+body .ahly-page[data-theme="dark"] .ahly-scope-note{color:rgba(255,255,255,0.55)!important}
+/* ---- wide tables: horizontal scroll + sticky #/team columns (RTL) ---- */
+body .ahly-page .ahly-table-scroll,body .ahly-table-scroll{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;padding-bottom:6px!important;scrollbar-width:thin;touch-action:pan-x!important;overscroll-behavior-x:contain!important}body .ahly-page .ahly-table-scroll::-webkit-scrollbar,body .ahly-table-scroll::-webkit-scrollbar{height:6px!important}body .ahly-page .ahly-table-scroll::-webkit-scrollbar-thumb,body .ahly-table-scroll::-webkit-scrollbar-thumb{background:rgba(200,16,46,.55)!important;border-radius:99px!important}body .ahly-page .ahly-table-scroll::-webkit-scrollbar-track,body .ahly-table-scroll::-webkit-scrollbar-track{background:rgba(0,0,0,.06)!important}
+body .ahly-table{width:auto!important;min-width:100%!important;table-layout:auto!important;font-variant-numeric:tabular-nums!important}
+body .ahly-table th,body .ahly-table td{font-size:12.5px!important;white-space:nowrap!important;padding:8px 10px!important}
+body .ahly-table th{font-size:11.5px!important;letter-spacing:0!important}
+body .ahly-table th:nth-child(1),body .ahly-table td:nth-child(1){position:sticky!important;right:0!important;width:42px!important;min-width:42px!important;max-width:42px!important;text-align:center!important;z-index:5!important}
+body .ahly-table th:nth-child(2),body .ahly-table td:nth-child(2){position:sticky!important;right:42px!important;min-width:132px!important;z-index:4!important;box-shadow:-10px 0 12px -8px rgba(80,10,20,.30)!important}
+body .ahly-table thead th:nth-child(1),body .ahly-table thead th:nth-child(2){background-image:linear-gradient(135deg,#c8102e,#8f0d13)!important;background-color:#a50f20!important;z-index:6!important}
+body .ahly-table tbody td:nth-child(1),body .ahly-table tbody td:nth-child(2){background-color:#fff!important}
+body .ahly-table tbody tr:nth-child(even) td:nth-child(1),body .ahly-table tbody tr:nth-child(even) td:nth-child(2){background-color:#fbf1f2!important}
+body .ahly-table tbody tr.is-ahly td:nth-child(1),body .ahly-table tbody tr.is-ahly td:nth-child(2){background-color:#fff!important;background-image:linear-gradient(90deg,rgba(200,16,46,.55),rgba(200,16,46,.22))!important;color:#fff!important}
+body .ahly-page[data-theme="dark"] .ahly-table tbody td:nth-child(1),body .ahly-page[data-theme="dark"] .ahly-table tbody td:nth-child(2){background-color:#0c0507!important}
+body .ahly-page[data-theme="dark"] .ahly-table tbody tr:nth-child(even) td:nth-child(1),body .ahly-page[data-theme="dark"] .ahly-table tbody tr:nth-child(even) td:nth-child(2){background-color:#16100f!important}
+body .ahly-page[data-theme="dark"] .ahly-table tbody tr.is-ahly td:nth-child(1),body .ahly-page[data-theme="dark"] .ahly-table tbody tr.is-ahly td:nth-child(2){background-color:#0c0507!important;background-image:linear-gradient(90deg,rgba(200,16,46,.55),rgba(200,16,46,.22))!important;color:#fff!important}
+/* egyptian league table: no flags, tighter team column, scroll fade */body .ahly-page .ahly-table-scroll:has(tbody tr:nth-child(20)) .ahly-table-team img:not(.ux4-flag){display:none!important}body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(2),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(2){min-width:104px!important;width:104px!important;max-width:104px!important}body .ahly-page .ahly-table-scroll.has-more{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 14px),transparent 100%)!important;mask-image:linear-gradient(to left,#000 calc(100% - 14px),transparent 100%)!important}
+
+/* ==== mobile fit: egyptian league standings — no h-scroll, no clipped column ==== */
+@media (max-width:640px){
+body .ahly-page .ahly-table-scroll:has(tbody tr:nth-child(20)){overflow-x:visible!important;overflow-y:visible!important;padding-bottom:0!important;touch-action:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+body .ahly-page .ahly-table-scroll:has(tbody tr:nth-child(20))::-webkit-scrollbar{display:none!important;height:0!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)){width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th,body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td{padding:0 2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td{font-size:12px!important;line-height:1.1!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th{font-size:9.5px!important;letter-spacing:0!important;font-weight:700!important;line-height:1.15!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) tbody tr{height:41px!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(1),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(1){position:static!important;right:auto!important;width:20px!important;min-width:0!important;max-width:20px!important;text-align:center!important;box-shadow:none!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(2),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(2){position:static!important;right:auto!important;width:calc(100% - 178px)!important;min-width:0!important;max-width:none!important;box-shadow:none!important;text-align:right!important;padding-right:3px!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(3),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(3){width:24px!important;min-width:0!important;max-width:24px!important;text-align:center!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(4),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(4){width:24px!important;min-width:0!important;max-width:24px!important;text-align:center!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(5),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(5){width:30px!important;min-width:0!important;max-width:30px!important;text-align:center!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(6),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(6){width:24px!important;min-width:0!important;max-width:24px!important;text-align:center!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(7),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(7),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(8),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(8){display:none!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(9),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(9){width:30px!important;min-width:0!important;max-width:30px!important;text-align:center!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(10),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(10){width:26px!important;min-width:0!important;max-width:26px!important;text-align:center!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(9){font-size:0!important}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(9)::after{content:"فارق";font-size:9.5px!important;letter-spacing:0!important}
+}
+
+/* ==== standings: tappable rows + detail bar (mobile) ==== */
+@media (max-width:640px){
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) tbody tr{cursor:pointer}
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) tbody tr.is-open td{background-color:rgba(200,16,46,.08)!important}
+body .ahly-page[data-theme="dark"] .ahly-table tr.ahly-row-detail td{color:#f0cfcf!important;background-color:#1a0f11!important;border-bottom-color:rgba(200,16,46,.35)!important}
+body .ahly-page[data-theme="dark"] .ahly-table tr.ahly-row-detail b{color:#ffc9a8}
+}
+/* ==== dark mode: slightly stronger contrast for small table figures ==== */
+body .ahly-page .ahly-rd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;padding:5px 8px;border-radius:8px;background:#fdf3f3;border:1px solid rgba(200,16,46,.22);font-size:11.5px;color:#6b3a3a}
+body .ahly-page .ahly-rd b{font-size:12px;color:#a50f20;font-weight:700}
+body .ahly-page .ahly-rd .rd-i{font-size:11.5px;white-space:nowrap}
+body .ahly-page[data-theme="dark"] .ahly-rd{background:#1a0f11;border-color:rgba(200,16,46,.4);color:#f0cfcf}
+body .ahly-page[data-theme="dark"] .ahly-rd b{color:#ffc9a8}
+body .ahly-page[data-theme="dark"] .ahly-table td{color:#f4ece7!important}
+body .ahly-page[data-theme="dark"] .ahly-table th{color:#ffe9c9!important}
+body .ahly-page[data-theme="dark"] .ahly-table tr.is-ahly td{color:#fff!important}
+
+/* live badge (Ahly identity) */
+.ahly-live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#fff;background:#c8102e;border-radius:99px;padding:3px 9px;line-height:1.25;white-space:nowrap}
+.ahly-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:ahlyLive 1.6s ease-in-out infinite}
+.ahly-live b{font-weight:800;font-variant-numeric:tabular-nums}
+.ahly-live em{font-style:normal;opacity:.9;font-size:10px;font-variant-numeric:tabular-nums}
+@keyframes ahlyLive{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+.ahly-strip .ahly-live{flex:0 0 auto;align-self:center}
+.ahly-fx-row.is-live{background:rgba(200,16,46,.07);box-shadow:inset 0 0 0 1px rgba(200,16,46,.25);border-radius:10px}
+[data-theme="dark"] .ahly-fx-row.is-live{background:rgba(200,16,46,.18);box-shadow:inset 0 0 0 1px rgba(255,90,110,.38)}
+@media (max-width:640px){.ahly-live{font-size:10.5px;padding:2px 8px}}
+
+/* ==== fixes: match-page tables, name boxes, result badges, touch ==== */
+body .ahly-page .ahly-table-scroll,body .ahly-page[data-theme="dark"] .ahly-table-scroll{touch-action:pan-x pan-y!important;overscroll-behavior-x:contain!important}
+body .ahly-page .ahly-table-scroll table.r2-table th{font-size:11px!important;font-weight:700!important;letter-spacing:0!important;white-space:nowrap}
+body .ahly-page .ahly-table-scroll table.r2-table td{font-size:12.5px!important;padding:9px 8px!important;vertical-align:middle}
+body .ahly-page .ahly-table-scroll table.r2-table td:first-child{font-size:12px!important;font-weight:600!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:128px}
+body .ahly-page .ahly-table-scroll table.r2-table td:first-child img{width:16px!important;height:11px!important;vertical-align:-1px}
+body .ahly-page .ahly-table-scroll table.r2-table td:nth-child(3){direction:ltr!important;unicode-bidi:isolate!important;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+body .ahly-page .ahly-table-scroll table.r2-table td:last-child{white-space:nowrap!important;font-variant-numeric:tabular-nums}
+body .ahly-page .ux6-pl,body .ahly-page[data-theme="dark"] .ux6-pl{border-color:transparent!important;background:transparent!important;border-width:0!important;padding:0!important;border-radius:0!important;box-shadow:none!important}
+body .ahly-page .ahly-res-badge.is-loss,body .ahly-page[data-theme="dark"] .ahly-res-badge.is-loss{color:#fff!important;background:#c8102e!important;border-color:rgba(255,255,255,.32)!important}
+body .ahly-page .ahly-res-badge.is-win,body .ahly-page[data-theme="dark"] .ahly-res-badge.is-win{color:#0d6b3c!important;background:rgba(47,191,113,.15)!important;border-color:rgba(47,191,113,.38)!important}
+body .ahly-page[data-theme="dark"] .ahly-res-badge.is-win{color:#6ee7a8!important}
+body .ahly-page .ahly-res-badge.is-draw,body .ahly-page[data-theme="dark"] .ahly-res-badge.is-draw{color:#8a5a00!important;background:rgba(214,155,31,.16)!important;border-color:rgba(214,155,31,.4)!important}
+body .ahly-page[data-theme="dark"] .ahly-res-badge.is-draw{color:#ffd166!important}
+@media (max-width:640px){
+  body .ahly-page .ahly-table-scroll table.r2-table th{font-size:10.5px!important}
+  body .ahly-page .ahly-table-scroll table.r2-table td{font-size:12px!important;padding:8px 6px!important}
+  body .ahly-page .ahly-table-scroll table.r2-table td:first-child{font-size:11.5px!important;max-width:96px}
+}
+/* news image 16:9 */
+.ahly-nimg{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin:0 0 8px;background:#241619}
+[data-theme="dark"] .ahly-nimg{background:#1a1113}
+/* compact 3-column tables on mobile (direction 3) */
+@media (max-width:640px){
+  body .ahly-page table.r2-table.ahly-t3 th:nth-child(n+3):not(:last-child),
+  body .ahly-page table.r2-table.ahly-t3 td:nth-child(n+3):not(:last-child){display:none!important}
+  body .ahly-page table.r2-table.ahly-t3 td:last-child{text-align:center}
+  body .ahly-page table.r2-table.ahly-t3 tbody tr{cursor:pointer}
+  body .ahly-page table.r2-table.ahly-t3 tbody tr.is-open{background:rgba(200,16,46,.07)}
+  body .ahly-page table.r2-table.ahly-t3 tr.ahly-rd-row td{padding:0!important;border:0!important}
+  body .ahly-page .ahly-t3 .ahly-rd{font-size:11.5px;font-weight:700;color:#7a1418;background:rgba(200,16,46,.08);border-radius:8px;padding:6px 10px;margin:2px 0 8px;line-height:1.5}
+  body .ahly-page[data-theme="dark"] .ahly-t3 .ahly-rd{color:#ffd9dd;background:rgba(200,16,46,.18)}
+}
+
+/* ==== pass: matches-tab tables aligned with match-page tables + touch-action on tall standings container ==== */
+body .ahly-page table.r2-table.ahly-t3 th{font-size:11px!important;padding:8px 6px!important;letter-spacing:0!important}
+body .ahly-page table.r2-table.ahly-t3 td{font-size:12.5px!important;padding:8px 6px!important}
+body .ahly-page table.r2-table.ahly-t3 .ahly-rd{font-size:12px!important}
+body .ahly-page .ahly-table-scroll:has(tbody tr:nth-child(20)){touch-action:pan-x pan-y!important;overscroll-behavior-x:contain!important}
+
+body .ahly-page .ahly-table-scroll table.r2-table.ahly-t3 tbody td{font-size:12.5px!important}
+body .ahly-page .ahly-table-scroll table.r2-table.ahly-t3 tbody td:not(.x){font-size:12.5px!important}
+body .ahly-page .ahly-table-scroll table.r2-table.ahly-t3 tbody tr td:nth-child(n){font-size:12.5px!important}
+/* QA: keep the flag and the full club name on one line (names were clipped after the flags were restored) */
+@media(max-width:560px){
+ body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td.ahly-table-team .ux4-flag{width:16px!important;height:12px!important;min-width:16px!important;max-width:16px!important;max-height:12px!important;margin-inline-end:4px!important}
+ body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td,body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th{font-size:11.5px!important}
+}
+/* QA: the flag must never squeeze the club name into an ellipsis - let the name wrap inside the fixed 41px row instead */
+body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td.ahly-table-team{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.12!important;word-break:normal!important;overflow-wrap:break-word!important}
+@media(min-width:861px){
+ body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) th:nth-child(2),body .ahly-page .ahly-table:has(tbody tr:nth-child(20)) td:nth-child(2){width:152px!important;min-width:152px!important;max-width:152px!important}
+}
+
+/* --- audit fixes: mobile table fit + tappable name chips --- */
+@media (max-width:430px){
+body .ahly-table th,body .ahly-table td{padding:3px 1px!important;font-size:10.5px!important;white-space:nowrap!important}
+body .ahly-table th:nth-child(1),body .ahly-table td:nth-child(1){width:22px!important;min-width:22px!important;max-width:22px!important}
+body .ahly-table th:nth-child(2),body .ahly-table td:nth-child(2){right:22px!important;min-width:62px!important;overflow-wrap:anywhere!important}
+}
+.ahly-absname{min-height:32px;display:inline-flex;align-items:center;padding:4px 2px}
+/* audit fix: 4-team confederation table fits 390 without sideways scroll (hide GF/GA) */
+@media (max-width:430px){
+body .ahly-table:has(tbody tr:nth-child(4):last-child) th:nth-child(7),body .ahly-table:has(tbody tr:nth-child(4):last-child) td:nth-child(7),body .ahly-table:has(tbody tr:nth-child(4):last-child) th:nth-child(8),body .ahly-table:has(tbody tr:nth-child(4):last-child) td:nth-child(8){display:none!important}
+}

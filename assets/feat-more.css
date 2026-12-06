@@ -1,0 +1,11 @@
+/* show-more paging for the news list */
+.ahly-more-wrap{display:flex;justify-content:center;margin:8px 0 20px}
+.ahly-more-btn{font:inherit;font-weight:800;font-size:14px;color:#c8102e;background:#fff;border:1.5px solid #c8102e;border-radius:12px;padding:11px 22px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 1px 2px rgba(27,12,14,.06)}
+.ahly-more-btn:hover{background:#fbe9ea}
+.ahly-more-btn:active{transform:translateY(1px)}
+.ahly-more-btn:focus-visible{outline:2px solid #c8102e;outline-offset:2px}
+.ahly-more-btn .ahly-more-cnt{font-weight:700;font-size:12.5px;color:#6b5557;font-variant-numeric:tabular-nums}
+.ahly-item.ahly-more-off{display:none !important}
+[data-theme="dark"] .ahly-more-btn{background:#1b0c0e;color:#ff8493;border-color:#8f0d13;box-shadow:none}
+[data-theme="dark"] .ahly-more-btn:hover{background:#2a1215}
+[data-theme="dark"] .ahly-more-btn .ahly-more-cnt{color:#c9a9ad}

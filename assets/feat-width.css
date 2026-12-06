@@ -1,0 +1,8 @@
+/* 2026-12-05: desktop content width. The shell capped the content column at 880px, which left a lot
+   of empty screen above 1024. Above 1024 the page card widens to 1190 so the content column lands at
+   1050 (the card carries 36px padding each side, the page wrapper 34px each side). Tablet and mobile
+   are untouched. */
+@media (min-width:1024px){
+  .file-card{max-width:1190px}
+  .ahly-content{max-width:1050px}
+}

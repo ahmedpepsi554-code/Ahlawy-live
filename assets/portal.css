@@ -1,0 +1,14 @@
+html.portal-on body::before{content:"";position:fixed;inset:0;background:#05020a url(/assets/portal-poster.jpg) center/cover no-repeat;z-index:2147483000}
+@media (min-aspect-ratio:1/1){html.portal-on body::before{background-size:contain}}
+.ahly-portal{position:fixed;inset:0;z-index:2147483000;background:#05020a;overflow:hidden;touch-action:none;opacity:1;transition:opacity .7s ease}
+.ahly-portal video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#05020a}
+@media (min-aspect-ratio:1/1){.ahly-portal video{object-fit:contain}}
+.ahly-portal.out{opacity:0;pointer-events:none}
+.ahly-portal-skip,.ahly-portal-snd{position:absolute;top:calc(14px + env(safe-area-inset-top));z-index:2;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.45);color:#fff;border-radius:999px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:Cairo,Segoe UI,Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+.ahly-portal-skip{left:14px;padding:8px 18px;font-weight:700;font-size:14px}
+.ahly-portal-snd{right:14px;width:40px;height:36px;padding:0;display:flex;align-items:center;justify-content:center}
+.ahly-portal-snd svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ahly-portal-snd .on{display:none}
+.ahly-portal-snd.is-on .on{display:block}
+.ahly-portal-snd.is-on .off{display:none}
+@media (prefers-reduced-motion:reduce){.ahly-portal{display:none!important}html.portal-on body::before{display:none}}

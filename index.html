@@ -1,7 +1,184 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>النادي الأهلي | أخبار ومباريات</title>
-<meta http-equiv="refresh" content="0;url=https://ahly-page.ahlawy-live.workers.dev/">
-<link rel="canonical" href="https://ahly-page.ahlawy-live.workers.dev/">
-<script>location.replace("https://ahly-page.ahlawy-live.workers.dev/"+location.search+location.hash)</script></head>
-<body style="background:#111;color:#fff;font-family:sans-serif;text-align:center;padding:40px"><a style="color:#fff" href="https://ahly-page.ahlawy-live.workers.dev/">الصفحة اتنقلت هنا، اضغط للفتح</a></body></html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#c8102e" />
+    <meta name="description" content="أخبار النادي الأهلي، الترتيب، الهدافين، الانتقالات، الغيابات، ومواعيد الماتشات — في مكان واحد." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="أهلاوي لايف" />
+    <meta property="og:title" content="أهلاوي لايف — أخبار النادي الأهلي" />
+    <meta property="og:description" content="أخبار الأهلي، الترتيب، الهدافين، الانتقالات، والغيابات — كل حاجة في مكان واحد." />
+    <meta property="og:url" content="https://www.ahlawylive.workers.dev/" />
+    <meta property="og:image" content="https://www.ahlawylive.workers.dev/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="أهلاوي لايف — شعار النادي الأهلي" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="أهلاوي لايف — أخبار النادي الأهلي" />
+    <meta name="twitter:description" content="أخبار الأهلي، الترتيب، الهدافين، الانتقالات، والغيابات — كل حاجة في مكان واحد." />
+    <meta name="twitter:image" content="https://www.ahlawylive.workers.dev/og.png" />
+    <title>النادي الأهلي</title>
+    <script>
+/* shared formatters: Arabic plurals + market value text (classic script, loaded before the app bundle) */
+(function () {
+  var D = '٠١٢٣٤٥٦٧٨٩';
+  function ar(s) { return String(s).replace(/[0-9]/g, function (x) { return D[+x]; }).replace(/\./g, '٫'); }
+  /* forms = [one, two, 3-10, 11+]; one/two are written without a number */
+  function pl(n, forms, fmt) {
+    n = Math.abs(Math.round(+n));
+    if (n === 1) return forms[0];
+    if (n === 2) return forms[1];
+    var s = fmt ? fmt(n) : ar(n);
+    return s + ' ' + (n >= 3 && n <= 10 ? forms[2] : forms[3]);
+  }
+  /* "€400.0K" / "€2.00M" -> "٤٠٠ ألف €" / "٢ مليون €" */
+  function mv(v) {
+    var m = /([\d.,]+)\s*([KkMm])?/.exec(String(v));
+    if (!m) return ar(v);
+    var x = parseFloat(m[1].replace(/,/g, ''));
+    if (isNaN(x)) return ar(v);
+    var u = m[2] ? (/m/i.test(m[2]) ? ' مليون' : ' ألف') : '';
+    return ar(String(+x.toFixed(2))) + u + ' €';
+  }
+  /* opponent names shown in "last results" chips: English data name -> Arabic */
+  var CL = {
+    'Pyramids FC': 'بيراميدز', 'Zamalek SC': 'الزمالك', 'Al Ahly FC': 'الأهلي', 'Cleopatra FC': 'سيراميكا كليوباترا',
+    'Al-Ittihad Alexandria': 'الاتحاد السكندري', 'Arab Contractors FC': 'المقاولون العرب', 'Modern Sport FC': 'مودرن سبورت',
+    'Al-Masry': 'المصري', 'National Bank of Egypt': 'البنك الأهلي', 'Smouha': 'سموحة', 'ZED FC': 'زد',
+    'El-Sharkia Enppi FC': 'إنبي', 'Ghazl El Mahalla FC': 'غزل المحلة', 'Suez Petrojet FC': 'بتروجت',
+    "Tala'ea El-Gaish": 'طلائع الجيش', 'Wadi Degla': 'وادي دجلة', 'Canal SC': 'القناة', 'Asyut Petroleum': 'بترول أسيوط',
+    'Abu Qir Fertilizers SC': 'أبو قير للأسمدة', 'El Gouna FC': 'الجونة',
+    'Ismailia Electricity Club': 'كهرباء الإسماعيلية', 'Ittihad El-Shorta': 'اتحاد الشرطة', 'Port Fouad': 'بور فؤاد', 'Misr El-Makkasa': 'مصر للمقاصة',
+    'Raja Club Athletic': 'الرجاء البيضاوي', "Hassania d'Agadir": 'حسنية أكادير', 'RS Berkane': 'نهضة بركان', 'AS FAR Rabat': 'الجيش الملكي', 'Ittihad Tanger': 'اتحاد طنجة',
+    'ASKO Kara': 'أسكو دي كارا', 'AS de Zam': 'إيه إس زام', 'FC Diarra': 'إف سي ديارا',
+    'Primeiro de Agosto': 'بريميرو دي أغوستو', 'Wiliete SC': 'ويليتي', 'Recreativo do Libolo': 'ريكرياتيفو دو ليبولو', 'CD São Salvador': 'ساو سلفادور', 'Kabuscorp SCP': 'كابوسكوربو'
+  };
+  function club(n) { return CL[n] || n; }
+  window.AhlyFmt = { pl: pl, ar: ar, mv: mv, club: club };
+})();
+
+</script>
+    <script>(function(){try{var r=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!r&&!sessionStorage.getItem("ahlyPortal")){sessionStorage.setItem("ahlyPortal","1");document.documentElement.classList.add("portal-on");var l=document.createElement("link");l.rel="preload";l.as="image";l.href="/assets/portal-poster.jpg";document.head.appendChild(l)}}catch(e){}})();</script>
+    <link rel="stylesheet" href="/assets/fonts.css?v=1">
+    <link rel="stylesheet" href="/assets/portal.css">
+    <script defer src="/assets/portal.js"></script>
+    <script type="module" crossorigin src="/assets/index-bca2721f.js?v=56"></script>
+    <script defer src="/assets/bots.js"></script>
+    <script defer src="/assets/ux-v3.js"></script>
+<script defer src="/assets/fix-score.js?v=1"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B5yv7E7g.css">
+    <link rel="stylesheet" href="/assets/ux-v1.css">
+    <link rel="stylesheet" href="/assets/ux-v2.css">
+    <link rel="stylesheet" href="/assets/bots.css">
+    <link rel="stylesheet" href="/assets/ux-v3.css">
+    <link rel="stylesheet" href="/assets/ux-v8.css">
+    
+    <link rel="stylesheet" href="/assets/feat-pred.css">
+    <script defer src="/assets/feat-pred.js"></script>
+    <link rel="stylesheet" href="/assets/feat-share.css">
+    <script defer src="/assets/feat-share.js"></script>
+    <link rel="stylesheet" href="/assets/feat-cmp.css">
+<link rel="stylesheet" href="/assets/feat-more.css?v=1">
+<link rel="stylesheet" href="/assets/feat-width.css">
+    <script defer src="/assets/feat-cmp.js"></script>
+    <link rel="stylesheet" href="/assets/feat-rel.css">
+    <script defer src="/assets/feat-rel.js"></script>
+    <link rel="stylesheet" href="/assets/feat-travel.css">
+    <script defer src="/assets/feat-travel.js"></script>
+    <script defer src="/assets/ux-v8.js"></script>
+    <link rel="preload" as="image" href="/assets/hero-CR6UZ4FM.jpg" fetchpriority="high">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="apple-touch-startup-image" href="/splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+    <link rel="apple-touch-startup-image" href="/splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+    <link rel="apple-touch-startup-image" href="/splash-1284x2778.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+    <link rel="apple-touch-startup-image" href="/splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+    <link rel="apple-touch-startup-image" href="/splash-750x1334.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+    <link rel="apple-touch-startup-image" href="/splash-828x1792.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="الأهلي">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__ahlyInstall=e});if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})});</script>
+    <link rel="stylesheet" href="/assets/rail.css">
+    <link rel="stylesheet" href="/assets/depth3d.css?v=48">
+<link rel="stylesheet" href="/assets/fix-card.css?v=1">
+<link rel="stylesheet" href="/assets/fix-ui.css?v=1">
+<link rel="stylesheet" href="/assets/fix-layout.css?v=1">
+<link rel="stylesheet" href="/assets/fix-a11y.css?v=1">
+<link rel="stylesheet" href="/assets/fix-nav.css?v=1">
+<link rel="canonical" href="https://www.ahlawylive.workers.dev/">
+</head>
+  <body>
+    <div id="root"></div>
+    <script defer src="/assets/rail.js"></script>
+<script src="/assets/fixnum.js" defer></script><script src="/assets/notes.js" defer></script>
+<script src="/assets/edges.js?v=13" defer></script><script src="/assets/flags.js?v=1" defer></script>
+<script src="/assets/fix-layout.js?v=1" defer></script>
+<script src="/assets/fix-gold.js?v=1" defer></script>
+<script src="/assets/fix-a11y.js?v=1" defer></script><script src="/assets/deeplink.js?v=1" defer></script><script id="fab-safe">
+(function(){
+  var root=null, raf=0;
+  var SEL = ['.ahly-vs','[data-fab-avoid]','.share-row','.ahly-share','.ahly-share-row','#share','.ahly-cmp'];
+  function blockers(){
+    var out=[];
+    var i,e;
+    var fixed=document.querySelectorAll('body *');
+    for(i=0;i<fixed.length;i++){
+      e=fixed[i];
+      var cs=getComputedStyle(e);
+      if(cs.position!=='fixed') continue;
+      if(e.closest('.ab-root')) continue;
+      if(e.matches('.ahly-bnav,.ahly-rail-handle,.ahly-rail-scrim,.ahly-coach')) continue;
+      var r=e.getBoundingClientRect();
+      if(r.width<8||r.height<8) continue;
+      out.push(r);
+    }
+    for(i=0;i<SEL.length;i++){
+      var n=document.querySelectorAll(SEL[i]);
+      for(var j=0;j<n.length;j++){ if(!n[j].closest('.ab-root')) out.push(n[j].getBoundingClientRect()); }
+    }
+    return out;
+  }
+  function place(){
+    root=root||document.querySelector('.ab-root');
+    if(!root) return;
+    var cur=root.getBoundingClientRect();
+    var m=new DOMMatrixReadOnly(getComputedStyle(root).transform||'none');
+    var baseTop=cur.top-(m.m42||0), baseBottom=cur.bottom-(m.m42||0);
+    var base={top:baseTop,bottom:baseBottom,left:cur.left,right:cur.right};
+    var shift=0, list=blockers();
+    for(var i=0;i<list.length;i++){
+      var r=list[i];
+      var oy=Math.min(base.bottom,r.bottom)-Math.max(base.top,r.top);
+      var ox=Math.min(base.right,r.right)-Math.max(base.left,r.left);
+      if(oy>0&&ox>0){
+        var need=base.bottom-r.top+10;
+        if(need>shift) shift=need;
+      }
+    }
+    var maxShift=base.top-8;
+    if(maxShift<0) maxShift=0;
+    if(shift>maxShift) shift=maxShift;
+    root.style.transform = shift>0 ? 'translateY(-'+Math.round(shift)+'px)' : '';
+  }
+  function onScroll(){ if(raf) return; raf=requestAnimationFrame(function(){raf=0;place();}); }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  document.addEventListener('DOMContentLoaded',place);
+  setInterval(place,700);
+  place();
+})();
+</script>
+<script src="/assets/feat-more.js?v=1" defer></script>
+<script src="/assets/feat-art.js?v=1" defer></script>
+<section class="ahly-artlist" aria-label="أحدث الأخبار"><style>.ahly-artlist{max-width:1050px;margin:28px auto 44px;padding:18px 20px;border-radius:18px;background:#180305;border:1px solid #3a1a1e;color:#fff;direction:rtl;text-align:right;font-family:inherit;line-height:1.7}.ahly-artlist h2{margin:0 0 10px;font-size:16px;color:#ff4d5e}.ahly-artlist ul{list-style:none;margin:0;padding:0}.ahly-artlist li{padding:9px 0;border-top:1px solid #3a1a1e;font-size:14.5px}.ahly-artlist li:first-child{border-top:0}.ahly-artlist a{color:#fff;text-decoration:none;font-weight:700}.ahly-artlist a:hover{text-decoration:underline}.ahly-artlist-src{display:block;color:#c9a9ad;font-size:12px;font-weight:400;margin-top:2px}@media(prefers-color-scheme:light){.ahly-artlist{background:#fff;border-color:#eadfe0;color:#1b0c0e}.ahly-artlist a{color:#1b0c0e}.ahly-artlist li{border-color:#eadfe0}.ahly-artlist-src{color:#6b5557}}html[data-theme="light"] .ahly-artlist{background:#fff;border-color:#eadfe0;color:#1b0c0e}html[data-theme="light"] .ahly-artlist a{color:#1b0c0e}html[data-theme="light"] .ahly-artlist li{border-color:#eadfe0}html[data-theme="light"] .ahly-artlist-src{color:#6b5557}</style><h2>أحدث الأخبار على أهلاوي لايف</h2><ul><li><a href="/a-acfd521eadd7">عدلي القيعي بشأن صفقة صلاح محسن: لولا تركي آل الشيخ لما انضم للأهلي</a><span class="ahly-artlist-src">صدى البلد · منذ 10 دقيقة</span></li><li><a href="/a-4c711cbb6da9">كأس الكونفدرالية الأهلي يواجه أسكو دي كارا اليوم على استاد كيجيه</a><span class="ahly-artlist-src">الموقع الرسمي للأهلي · منذ 15 دقيقة</span></li><li><a href="/a-dad399e50168">كأس الكونفدرالية تعرف على موعد تحرك الأهلي إلى استاد كيجيه</a><span class="ahly-artlist-src">الموقع الرسمي للأهلي · منذ 15 دقيقة</span></li><li><a href="/a-300c53d37e08">5 معلومات عن مواجهة الأهلي وأسكو دي كارا بالكونفدرالية.. الموعد والقنوات الناقلة والمعلق</a><span class="ahly-artlist-src">صدى البلد · منذ 16 دقيقة</span></li><li><a href="/a-15ab2af6fe0e">كأس الكونفدرالية بعثة الأهلي تعود للقاهرة عقب مباراة أسكو دي كارا</a><span class="ahly-artlist-src">الموقع الرسمي للأهلي · منذ 27 دقيقة</span></li><li><a href="/a-f180aa27a37d">تشكيل الأهلي الأقرب لمباراة إسكو دي كارا الليلة</a><span class="ahly-artlist-src">فيتو · منذ 42 دقيقة</span></li><li><a href="/a-3124d69a263c">مش مطمئن.. أحمد شوبير يثير القلق بشأن تحكيم مباراة الأهلي وأسكو كارا</a><span class="ahly-artlist-src">صدى البلد · منذ 54 دقيقة</span></li><li><a href="/a-0188940a0492">في مثل هذا اليوم.. عماد متعب يكتب التاريخ ويهدي الأهلي أول لقب كونفدرالية</a><span class="ahly-artlist-src">اليوم السابع · منذ 54 دقيقة</span></li><li><a href="/a-e5f6576ab870">شوبير يوجه رسالة لجماهير الأهلي: ردود الفعل تخض.. وخليك فارق زي جماهير الزمالك</a><span class="ahly-artlist-src">صدى البلد · منذ 56 دقيقة</span></li><li><a href="/a-6f264cba37b7">تشكيل الأهلي المتوقع أمام أسكو كارا في الكونفدرالية.. بديل توفيق محمد</a><span class="ahly-artlist-src">الوطن سبورت · منذ 57 دقيقة</span></li><li><a href="/a-7e15b09f2f3a">مواعيد مباريات اليوم والقنوات الناقلة.. الأهلي وبيراميدز وأرسنال وتوتنهام</a><span class="ahly-artlist-src">الوطن سبورت · منذ 58 دقيقة</span></li><li><a href="/a-da6e6cb56f66">ماذا يحتاج الأهلي للفوز خارج الديار على إسكو كارا التوجولي؟ .. تفاصيل</a><span class="ahly-artlist-src">صدى البلد · منذ 59 دقيقة</span></li></ul></section></body>
+</html>
+
+<!-- v2 -->
+<!-- v3 -->
+<!-- v4 -->

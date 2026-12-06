@@ -1,0 +1,433 @@
+/* ===== ux-v3: staging visual refresh (option numbers in comments) ===== */
+body.ux3{--g:#f2b705;--g2:#ffd45c;--r:#c8102e;--r2:#e0233f;--maroon:#14070a;}
+body.ux3{background:#14070a}
+/* 26 deep maroon page + 15 carbon texture */
+body.ux3 .ahly-page[data-theme=dark]{
+  background:
+    radial-gradient(700px 380px at 90% -5%,rgba(200,16,46,.42),transparent 70%),
+    radial-gradient(600px 400px at 0% 60%,rgba(120,10,25,.28),transparent 70%),
+    linear-gradient(45deg,rgba(255,255,255,.022) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.022) 75%) 0 0/6px 6px,
+    linear-gradient(45deg,rgba(255,255,255,.022) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.022) 75%) 3px 3px/6px 6px,
+    #140709;
+}
+/* 16 flag stripe on top */
+body.ux3::before{content:"";position:fixed;top:0;inset-inline:0;height:4px;z-index:200;background:linear-gradient(90deg,#c8102e 0 34%,#fff 0 67%,#111 0);box-shadow:0 1px 0 var(--g)}
+/* 51 contrast, 49 spacing */
+body.ux3 .ahly-page[data-theme=dark]{color:#fbf3f3}
+body.ux3 .ahly-meta,body.ux3 .ahly-ago,body.ux3 .ahly-fineprint,body.ux3 .ahly-clock-date{color:#d9c6c8!important;opacity:1!important}
+body.ux3 .ahly-content{line-height:1.85}
+body.ux3 .ahly-list{gap:14px}
+/* 48 bold titles, 50 numerals */
+body.ux3 .ahly-section-title{font-weight:900;font-size:1.32em;letter-spacing:-.2px;color:#fff;position:relative;padding-inline-start:14px}
+body.ux3 .ahly-section-title::before{content:"";position:absolute;inset-inline-start:0;top:12%;bottom:12%;width:5px;border-radius:3px;background:linear-gradient(var(--g2),var(--r))}
+body.ux3 .ahly-item-title{font-weight:900;font-size:1.08em;line-height:1.75}
+body.ux3 .ahly-numtile-value,body.ux3 .ahly-live-num,body.ux3 .ahly-clock-time{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+/* 29 giant faint wordmark + 31 diagonal stripes + 23 gold line */
+body.ux3 .ahly-hero2{box-shadow:inset 0 -3px 0 var(--g),0 18px 40px #0008;overflow:hidden}
+body.ux3 .ahly-hero2::after{content:"الأهلي";position:absolute;inset-inline-start:-4%;bottom:-18%;font-size:clamp(120px,34vw,300px);font-weight:900;line-height:1;color:#fff;opacity:.07;pointer-events:none;z-index:1;white-space:nowrap}
+body.ux3 .ahly-hero2-shade{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 14px),linear-gradient(rgba(20,3,5,.55),rgba(20,3,5,.15) 38%,rgba(20,3,5,.88))!important}
+body.ux3 .ahly-hero2-top,body.ux3 .ahly-hero2-main,body.ux3 .ahly-hnext{position:relative;z-index:2}
+/* 30 strip + ticker */
+body.ux3 .ahly-ticker{border:1px solid rgba(242,183,5,.35);box-shadow:0 6px 20px #0006}
+body.ux3 .ahly-ticker-tag{background:linear-gradient(135deg,var(--r),#8f0d13)!important}
+/* 17/22 gradient pill + glow primary, 19 ghost secondary */
+body.ux3 .ahly-act{border-radius:999px;background:linear-gradient(135deg,var(--r2),#9a0b20)!important;color:#fff!important;border:0!important;font-weight:800;box-shadow:0 6px 18px rgba(200,16,46,.45);transition:transform .15s,box-shadow .15s}
+body.ux3 .ahly-act:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(200,16,46,.65),0 0 0 3px rgba(242,183,5,.25)}
+body.ux3 .ahly-act-sm,body.ux3 .ahly-link-btn{background:transparent!important;color:var(--g2)!important;border:1.5px solid rgba(242,183,5,.6)!important;box-shadow:none;border-radius:999px}
+body.ux3 .ahly-link-btn:hover,body.ux3 .ahly-act-sm:hover{background:rgba(242,183,5,.12)!important}
+/* hero small buttons: 18 gold on black */
+body.ux3 .ahly-theme{background:rgba(0,0,0,.55)!important;border:1.5px solid rgba(242,183,5,.55)!important;color:var(--g2)!important}
+/* 33 tabs gold underline (desktop) */
+body.ux3 .ahly-tabs-top{background:rgba(20,5,8,.85);border:0;border-bottom:2px solid rgba(242,183,5,.25);border-radius:14px 14px 0 0;backdrop-filter:blur(10px)}
+body.ux3 .ahly-tab{background:transparent!important;border-radius:0!important;border-bottom:4px solid transparent;color:#e9d8da;font-weight:800;transition:color .15s,border-color .2s}
+body.ux3 .ahly-tab[aria-pressed=true]{color:#fff;border-bottom-color:var(--g);background:linear-gradient(transparent 55%,rgba(200,16,46,.28))!important}
+body.ux3 .ahly-tab:hover{color:#fff}
+/* 27 red bottom nav + gold selected + 35 dot indicator */
+body.ux3 .ahly-bnav{background:linear-gradient(180deg,#b00d27,#7d0a1b)!important;border:1px solid rgba(242,183,5,.4)!important;box-shadow:0 10px 30px #000b}
+body.ux3 .ahly-bnav-btn{color:#ffd9de!important;background:transparent!important;box-shadow:none!important;position:relative}
+body.ux3 .ahly-bnav-btn[aria-pressed=true]{color:var(--g2)!important}
+body.ux3 .ahly-bnav-btn[aria-pressed=true]::after{content:"";position:absolute;top:2px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--g);box-shadow:0 0 8px var(--g)}
+/* 52 thin outline icons */
+body.ux3 .ahly-bnav-btn svg,body.ux3 .ahly-theme svg{stroke-width:1.6}
+/* ---- news cards (switchable) ---- */
+body.ux3 .ahly-item{position:relative;border-radius:16px;transition:transform .2s,box-shadow .2s;animation:ux3-up .45s both}
+body.ux3 .ahly-item:nth-child(2){animation-delay:.05s}body.ux3 .ahly-item:nth-child(3){animation-delay:.1s}body.ux3 .ahly-item:nth-child(4){animation-delay:.15s}body.ux3 .ahly-item:nth-child(n+5){animation-delay:.2s}
+body.ux3 .ahly-item:hover{transform:translateY(-3px)}   /* 56 */
+/* card style 1: gold edge */
+body.ux3[data-ux3card=gold] .ahly-item{background:linear-gradient(160deg,#1d0c10,#12080a);border:1px solid rgba(242,183,5,.5);box-shadow:inset 0 1px 0 rgba(255,225,130,.25),0 6px 18px #0007}
+body.ux3[data-ux3card=gold] .ahly-item:hover{box-shadow:inset 0 1px 0 rgba(255,225,130,.35),0 14px 30px rgba(0,0,0,.65),0 0 0 1px var(--g)}
+/* card style 2: red sidebar */
+body.ux3[data-ux3card=side] .ahly-item{background:#1b0d10;border:1px solid #ffffff14;border-inline-start:6px solid var(--r);box-shadow:0 6px 18px #0006}
+body.ux3[data-ux3card=side] .ahly-item:hover{border-inline-start-color:var(--g)}
+/* card style 4: raised red shadow */
+body.ux3[data-ux3card=shadow] .ahly-item{background:#1f0f13;border:1px solid #ffffff10;box-shadow:0 10px 26px rgba(200,16,46,.28)}
+body.ux3[data-ux3card=shadow] .ahly-item:hover{box-shadow:0 16px 36px rgba(200,16,46,.5)}
+/* card style 8: full dark with gold details */
+body.ux3[data-ux3card=dark] .ahly-item{background:#050203;border:1px solid #2a1a1d;box-shadow:0 6px 16px #000}
+body.ux3[data-ux3card=dark] .ahly-item-title{color:#fff}
+body.ux3[data-ux3card=dark] .ahly-source,body.ux3[data-ux3card=dark] .ahly-ago{color:var(--g2)!important}
+/* 28 gold badge for new/exclusive, 57 pulse */
+body.ux3 .ahly-new{background:linear-gradient(135deg,var(--g2),var(--g))!important;color:#2a1c00!important;font-weight:900}
+body.ux3 .ahly-new-dot,body.ux3 .ahly-live-dot,body.ux3 .ahly-ticker-tag i{animation:ux3-pulse 1.4s ease-in-out infinite}
+body.ux3 .ahly-cat-tag{border:1px solid rgba(242,183,5,.4)}
+/* 25 score in gold capsule */
+body.ux3 .ahly-match-score,body.ux3 .ahly-hlast-score,body.ux3 .ahly-md-score,body.ux3 .ahly-live-score{background:linear-gradient(135deg,var(--g2),var(--g));color:#2a1c00!important;border-radius:999px;padding:2px 14px;font-weight:900;box-shadow:0 4px 14px rgba(242,183,5,.35)}
+/* panels / tiles */
+body.ux3 .ahly-numtile{background:linear-gradient(160deg,rgba(200,16,46,.2),rgba(255,255,255,.03));border:1px solid rgba(242,183,5,.25)}
+body.ux3 .ahly-numtile-value{font-size:2em;font-weight:900;color:var(--g2)}   /* 42 big stat numbers */
+body.ux3 .ahly-hcard,body.ux3 .ahly-home-block,body.ux3 .ahly-season,body.ux3 .ahly-msum,body.ux3 .ahly-livecard{border:1px solid rgba(242,183,5,.18);border-radius:18px}
+/* 24 inverted section: standings/season panels on black */
+body.ux3 .ahly-table-wrap{background:#080304;border:1px solid rgba(242,183,5,.3);border-radius:18px;overflow:hidden}
+/* 38 red header row, 37 zebra, 39 ahly row */
+body.ux3 .ahly-table thead th{background:linear-gradient(180deg,var(--r2),#9a0b20)!important;color:#fff!important;font-weight:900}
+body.ux3 .ahly-table tbody tr:nth-child(even){background:rgba(255,255,255,.035)}
+body.ux3 .ahly-table tbody tr.is-ahly{background:linear-gradient(90deg,rgba(200,16,46,.55),rgba(200,16,46,.22))!important;box-shadow:inset 0 0 0 1px var(--g)}
+body.ux3 .ahly-table tbody tr.is-ahly td{font-weight:900;color:#fff}
+body.ux3 .ahly-table tbody tr.is-ahly td:first-child{color:#2a1c00;background:radial-gradient(circle,var(--g2) 0 60%,transparent 62%)}
+body.ux3 .ahly-table tbody tr:hover{background:rgba(242,183,5,.08)}
+/* 43 position stripe on player card */
+body.ux3 .ahly-player{border-radius:16px;overflow:hidden;border-top:5px solid #888;transition:transform .2s,box-shadow .2s;animation:ux3-up .45s both}
+body.ux3 .ahly-player:hover{transform:translateY(-3px);box-shadow:0 12px 26px #000a}
+body.ux3 .ahly-player.is-pos-GK{border-top-color:#f2b705}
+body.ux3 .ahly-player.is-pos-DF{border-top-color:#3b82f6}
+body.ux3 .ahly-player.is-pos-MF{border-top-color:#22c55e}
+body.ux3 .ahly-player.is-pos-FW{border-top-color:#e0233f}
+/* 44/45 dialogs: black + gold border, bottom sheet on mobile; 41 gradient player banner */
+body.ux3 .ahly-dialog{border:0;background:transparent}
+body.ux3 .ahly-dlg-body{background:#0a0405!important;border:1.5px solid rgba(242,183,5,.6);border-radius:22px;box-shadow:0 30px 80px #000d}
+body.ux3 .ahly-dlg-top{background:linear-gradient(135deg,#c8102e,#5c0712 70%);border-radius:16px;padding:14px;position:relative;overflow:hidden}
+body.ux3 .ahly-dlg-top h3{font-size:1.5em;font-weight:900;color:#fff}
+body.ux3 .ahly-dlg-top::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 2px,transparent 2px 14px);pointer-events:none}
+body.ux3 .ahly-dlg-photo img{border:3px solid var(--g);border-radius:50%}
+body.ux3 .ahly-pcell{background:rgba(255,255,255,.04);border:1px solid rgba(242,183,5,.2);border-radius:12px}
+body.ux3 .ahly-pcell b{font-size:1.25em;font-weight:900;color:var(--g2)}   /* 42 */
+body.ux3 .ahly-dlg-close{background:rgba(0,0,0,.5)!important;color:var(--g2)!important;border:1px solid rgba(242,183,5,.5)!important}
+@media (max-width:700px){
+  body.ux3 .ahly-dialog{margin:auto 0 0;width:100%;max-width:100%}
+  body.ux3 .ahly-dlg-body{border-radius:26px 26px 0 0;border-bottom:0;max-height:88dvh;overflow:auto}
+  body.ux3 .ahly-dlg-body::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:rgba(242,183,5,.7);margin:0 auto 10px}
+  body.ux3 .ahly-dialog[open]{animation:ux3-sheet .3s ease-out}
+}
+/* 46 chat bubbles + 47 live bot header (bot panel) */
+body.ux3 .ab-panel{border:1.5px solid rgba(242,183,5,.55)!important;border-radius:22px!important}
+body.ux3 .ab-head{background:linear-gradient(135deg,var(--r2),#7d0a1b)!important}
+body.ux3 .ab-head strong::after{content:"● متصل";margin-inline-start:10px;font-size:11.5px;font-weight:700;color:#b8ffcb;animation:ux3-pulse 1.6s infinite}
+body.ux3 .ab-me{border-start-end-radius:4px;border-radius:16px;background:linear-gradient(135deg,var(--r2),#a60e23)!important}
+body.ux3 .ab-bot{border:1px solid rgba(242,183,5,.2)}
+body.ux3 .ab-tab[aria-selected=true]{border-bottom-color:var(--g)!important;color:var(--g2)!important}
+body.ux3 .ab-fab{background:linear-gradient(135deg,var(--r2),#8f0d13)!important;border:1.5px solid rgba(242,183,5,.6);box-shadow:0 8px 24px rgba(200,16,46,.5)}
+/* 58 shimmer skeleton */
+body.ux3 .ahly-skel,body.ux3 .ahly-skel-line,body.ux3 .ahly-ticker-skel{background:linear-gradient(100deg,rgba(255,255,255,.04) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.04) 70%)!important;background-size:200% 100%!important;animation:ux3-shimmer 1.3s linear infinite}
+/* 55 fade-up for blocks */
+body.ux3 .ahly-hcard,body.ux3 .ahly-panel,body.ux3 .ahly-season,body.ux3 .ahly-home-block,body.ux3 .ahly-match{animation:ux3-up .5s both}
+@keyframes ux3-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ux3-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
+@keyframes ux3-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes ux3-sheet{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){body.ux3 *{animation:none!important;transition:none!important}}
+/* light theme: keep the refresh but lighter */
+body.ux3 .ahly-page[data-theme=light]{--g:#b07d00}
+body.ux3 .ahly-page[data-theme=light] .ahly-tab{color:#5a1a22}
+body.ux3 .ahly-page[data-theme=light] .ahly-item{background:#fff;border-color:rgba(176,125,0,.4)}
+/* ---- switcher ---- */
+.ux3-fab{position:fixed;inset-inline-end:14px;bottom:150px;z-index:90;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(242,183,5,.7);background:#0a0405;color:#f2b705;font-size:20px;cursor:pointer;box-shadow:0 6px 18px #000a}
+.ux3-pop{position:fixed;inset-inline-end:14px;bottom:200px;z-index:91;width:min(280px,calc(100vw - 28px));background:#0a0405;color:#fff;border:1.5px solid rgba(242,183,5,.6);border-radius:18px;padding:14px;box-shadow:0 20px 50px #000d;font-family:inherit;direction:rtl}
+.ux3-pop[hidden]{display:none}
+.ux3-pop h4{margin:0 0 8px;font-size:14px;color:#f2b705}
+.ux3-pop button{font:inherit;font-size:13px;font-weight:700;margin:3px;padding:7px 12px;border-radius:999px;border:1.5px solid rgba(242,183,5,.5);background:transparent;color:#fff;cursor:pointer}
+.ux3-pop button.on{background:#c8102e;border-color:#c8102e}
+.ux3-pop small{display:block;margin-top:8px;opacity:.7;font-size:11.5px}
+
+/* ===== ux-v3b: colour harmony (palette: Ahly red, maroon/black, gold, neutral grays; green/amber/red only for status) ===== */
+body.ux3{--src:#c8102e}
+/* one red for every source band, no purple/orange/teal/pink */
+body.ux3 .ahly-item{--src:#b50f29!important}
+body.ux3 .ahly-item-band{background:linear-gradient(100deg,#c8102e,#8f0d13)!important}
+body.ux3 .ahly-source{background:rgba(0,0,0,.28)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important}
+body.ux3 .ahly-source-avatar{background:#fff!important;color:#a30d24!important}
+body.ux3 .ahly-ago,body.ux3 .ahly-item-band .ahly-ago{color:#ffe9ec!important}
+body.ux3 .ahly-new{background:#fff!important;color:#a30d24!important}
+/* category chips: neutral, only injuries are red */
+body.ux3 .ahly-cat-tag,body.ux3 .ahly-cat-tag.is-cat-transfers,body.ux3 .ahly-cat-tag.is-cat-matches,body.ux3 .ahly-cat-tag.is-cat-statements,body.ux3 .ahly-cat-tag.is-cat-other{background:rgba(255,255,255,.1)!important;color:#f3e6e8!important;border:1px solid rgba(255,255,255,.2)!important}
+body.ux3 .ahly-cat-tag.is-cat-injuries{background:#c8102e!important;color:#fff!important;border-color:#c8102e!important}
+/* whatsapp / share and save buttons: gold ghost, not green */
+body.ux3 .ahly-wa{background:transparent!important;border:1.5px solid rgba(242,183,5,.6)!important;color:var(--g2)!important}
+body.ux3 .ahly-wa:hover{background:rgba(242,183,5,.14)!important}
+body.ux3 .ahly-save,body.ux3 .ahly-link-btn{border-color:rgba(242,183,5,.6)!important;color:var(--g2)!important;background:transparent!important}
+/* positions: gold GK, light-gray DF/MF, red FW */
+body.ux3 .ahly-pos,body.ux3 .ahly-pos.is-DF,body.ux3 .ahly-pos.is-MF{background:rgba(255,255,255,.12)!important;color:#f3e6e8!important}
+body.ux3 .ahly-pos.is-GK{background:rgba(242,183,5,.2)!important;color:var(--g2)!important}
+body.ux3 .ahly-pos.is-FW{background:rgba(200,16,46,.35)!important;color:#ffd3d9!important}
+body.ux3 .ahly-player.is-pos-GK{border-top-color:#f2b705}
+body.ux3 .ahly-player.is-pos-DF{border-top-color:#9b9093}
+body.ux3 .ahly-player.is-pos-MF{border-top-color:#dcd1d3}
+body.ux3 .ahly-player.is-pos-FW{border-top-color:#e0233f}
+/* player photo ring: neutral when no news, status colours only for real injury states */
+body.ux3 .ahly-player.is-av-none .ahly-player-photo{--ring:rgba(242,183,5,.55)}
+body.ux3 .ahly-player-photo{background:linear-gradient(160deg,#3a1a1e,#1a0a0d)}
+body.ux3 .ahly-avdot.is-none{background:#8a7f82!important}
+body.ux3 .ahly-av-chip.is-susp{background:#c8102e!important;color:#fff!important}
+/* ticker tags */
+body.ux3 .ahly-ticker .ahly-cat-tag{background:rgba(255,255,255,.12)!important}
+/* page chips/filters: one red */
+body.ux3 .ahly-chip[aria-pressed=true],body.ux3 .ahly-fchip[aria-pressed=true]{background:linear-gradient(135deg,var(--r2),#9a0b20)!important;color:#fff!important;border-color:transparent!important}
+/* bot */
+
+/* ---------- LIGHT THEME ---------- */
+body.ux3:has(.ahly-page[data-theme=light]){background:#f3eaea}
+body.ux3 .ahly-page[data-theme=light]{
+  --g:#a87400;--g2:#8a5f00;color:#2a1417;
+  background:radial-gradient(700px 340px at 90% -4%,rgba(200,16,46,.12),transparent 62%),radial-gradient(500px 360px at 0% 70%,rgba(200,16,46,.06),transparent 70%),linear-gradient(180deg,#fbf6f6,#f3eaea)}
+body.ux3 .ahly-page[data-theme=light] .ahly-meta,body.ux3 .ahly-page[data-theme=light] .ahly-fineprint,body.ux3 .ahly-page[data-theme=light] .ahly-clock-date{color:#6b5557!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-section-title{color:#8f0d13}
+body.ux3 .ahly-page[data-theme=light] .ahly-item-title{color:#1f0d10}
+body.ux3 .ahly-page[data-theme=light] .ahly-item{background:#fff!important;border:1px solid #ead6d9!important;box-shadow:0 6px 18px rgba(143,13,19,.10)!important}
+body.ux3[data-ux3card=gold] .ahly-page[data-theme=light] .ahly-item{border-color:rgba(168,116,0,.55)!important}
+body.ux3[data-ux3card=side] .ahly-page[data-theme=light] .ahly-item{border-inline-start:6px solid #c8102e!important}
+body.ux3[data-ux3card=dark] .ahly-page[data-theme=light] .ahly-item{background:#1a0b0e!important;border-color:#2a1a1d!important}
+body.ux3[data-ux3card=dark] .ahly-page[data-theme=light] .ahly-item-title{color:#fff}
+body.ux3 .ahly-page[data-theme=light] .ahly-cat-tag,body.ux3 .ahly-page[data-theme=light] .ahly-cat-tag.is-cat-transfers,body.ux3 .ahly-page[data-theme=light] .ahly-cat-tag.is-cat-matches,body.ux3 .ahly-page[data-theme=light] .ahly-cat-tag.is-cat-statements,body.ux3 .ahly-page[data-theme=light] .ahly-cat-tag.is-cat-other{background:#f4eaea!important;color:#5a1a22!important;border:1px solid #e3cfd2!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-cat-tag.is-cat-injuries{background:#c8102e!important;color:#fff!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-wa,body.ux3 .ahly-page[data-theme=light] .ahly-save,body.ux3 .ahly-page[data-theme=light] .ahly-link-btn,body.ux3 .ahly-page[data-theme=light] .ahly-act-sm{color:#8f0d13!important;border-color:rgba(143,13,19,.45)!important;background:#fff!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-pos,body.ux3 .ahly-page[data-theme=light] .ahly-pos.is-DF,body.ux3 .ahly-page[data-theme=light] .ahly-pos.is-MF{background:#efe6e7!important;color:#4a3236!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-pos.is-GK{background:#fff1c2!important;color:#7a5200!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-pos.is-FW{background:#fde0e2!important;color:#a00d1d!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-player{background:#fff;border-left:1px solid #ead6d9;border-right:1px solid #ead6d9;border-bottom:1px solid #ead6d9;box-shadow:0 6px 18px rgba(143,13,19,.10)}
+body.ux3 .ahly-page[data-theme=light] .ahly-player-photo{background:linear-gradient(160deg,#f4d6d8,#e8b9bc)}
+body.ux3 .ahly-page[data-theme=light] .ahly-numtile,body.ux3 .ahly-page[data-theme=light] .ahly-hcard,body.ux3 .ahly-page[data-theme=light] .ahly-home-block,body.ux3 .ahly-page[data-theme=light] .ahly-season,body.ux3 .ahly-page[data-theme=light] .ahly-msum,body.ux3 .ahly-page[data-theme=light] .ahly-livecard{background:#fff;border:1px solid #ead6d9}
+body.ux3 .ahly-page[data-theme=light] .ahly-numtile-value{color:#a30d24}
+body.ux3 .ahly-page[data-theme=light] .ahly-table-wrap{background:#fff;border:1px solid #e3cfd2}
+body.ux3 .ahly-page[data-theme=light] .ahly-table tbody tr:nth-child(even){background:#fbf1f2}
+body.ux3 .ahly-page[data-theme=light] .ahly-table td{color:#2a1417}
+body.ux3 .ahly-page[data-theme=light] .ahly-table tbody tr.is-ahly{background:linear-gradient(90deg,rgba(200,16,46,.9),rgba(200,16,46,.75))!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-table tbody tr.is-ahly td{color:#fff}
+body.ux3 .ahly-page[data-theme=light] .ahly-table tbody tr:hover{background:rgba(200,16,46,.08)}
+body.ux3 .ahly-page[data-theme=light] .ahly-tabs-top{background:rgba(255,255,255,.92);border-bottom:2px solid rgba(168,116,0,.35)}
+body.ux3 .ahly-page[data-theme=light] .ahly-tab{color:#5a1a22}
+body.ux3 .ahly-page[data-theme=light] .ahly-tab[aria-pressed=true]{color:#a30d24;border-bottom-color:#a87400;background:linear-gradient(transparent 55%,rgba(200,16,46,.10))!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-ticker{background:rgba(255,255,255,.95);color:#1f0d10;border-color:rgba(168,116,0,.4)}
+body.ux3 .ahly-page[data-theme=light] .ahly-ticker .ahly-cat-tag{background:#f4eaea!important;color:#5a1a22!important}
+/* dialogs in light: white sheet, red banner */
+body.ux3 .ahly-page[data-theme=light] ~ * .ahly-dlg-body{}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-body{background:#fff!important;color:#2a1417;border-color:rgba(168,116,0,.6)}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-pcell{background:#faf1f2;border-color:#ead6d9;color:#4a3236}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-pcell b{color:#a30d24}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-h{color:#8f0d13}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-close{background:#fff!important;color:#8f0d13!important;border-color:rgba(143,13,19,.4)!important}
+/* switcher + bot in light */
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-fab{background:#fff;color:#8f0d13;border-color:rgba(143,13,19,.5)}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-pop{background:#fff;color:#2a1417;border-color:rgba(143,13,19,.4)}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-pop h4{color:#8f0d13}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-pop button{color:#2a1417;border-color:rgba(143,13,19,.4)}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-pop button.on{color:#fff}
+body.ux3 .ab-root[data-theme=light] .ab-panel{border-color:rgba(143,13,19,.45)!important}
+body.ux3 .ab-root[data-theme=light] .ab-tab[aria-selected=true]{color:#a30d24!important;border-bottom-color:#a87400!important}
+body.ux3 .ab-root[data-theme=light] .ab-bot{border-color:#ead6d9}
+
+/* keep gold bright on the always-dark red bar and dark hero, in both themes */
+body.ux3 .ahly-bnav-btn[aria-pressed=true]{color:#ffd45c!important}
+body.ux3 .ahly-bnav-btn[aria-pressed=true]::after{background:#ffd45c!important}
+body.ux3 .ahly-hero2 .ahly-theme{color:#ffd45c!important;border-color:rgba(255,212,92,.6)!important}
+body.ux3 .ahly-hero2 .ahly-hnext .ahly-act-sm{color:#fff!important;background:rgba(0,0,0,.35)!important;border-color:rgba(255,255,255,.6)!important}
+body.ux3 .ahly-squad-head.is-DF::before{background:#9b9093!important}
+body.ux3 .ahly-squad-head.is-MF::before{background:#dcd1d3!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-squad-head.is-MF::before{background:#6b5557!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-squad-head{color:#2a1417}
+
+/* ux3 round2: square 4:5 player cards, bold English name, light-mode dialog contrast */
+body.ux3 .ahly-player-photo,body.ux3 .ahly-dlg-photo{position:relative;border-radius:8px!important;overflow:hidden;background:#0b0305!important}
+body.ux3 .ahly-player-photo{aspect-ratio:4/5!important;width:100%!important;height:auto!important}
+body.ux3 .ahly-player-photo img,body.ux3 .ahly-dlg-photo img{width:100%!important;height:100%!important;object-fit:cover;object-position:top center;border-radius:0!important;border:0!important}
+body.ux3 .ahly-dlg-photo{width:96px!important;height:120px!important;flex:none;border:2px solid var(--g)!important;aspect-ratio:4/5}
+body.ux3 .ux3-phwrap{position:absolute;inset:0;display:block}
+body.ux3 .ux3-tpl{width:100%;height:100%;display:block}
+body.ux3 .ux3-photo .ux3-ov{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 55%,rgba(60,4,12,.85));box-shadow:inset 0 0 0 3px rgba(200,16,46,.9)}
+body.ux3 .ux3-num{position:absolute;top:4px;inset-inline-end:8px;color:#fff;font:900 34px/1 Impact,"Arial Black",sans-serif;text-shadow:0 2px 6px #000b}
+body.ux3 .ux3-nm{position:absolute;bottom:6px;inset-inline:6px;text-align:center;color:#fff;font:900 15px/1 Impact,"Arial Black",sans-serif;letter-spacing:1px;font-style:normal;text-shadow:0 2px 6px #000b}
+body.ux3 .ahly-dlg-photo .ux3-num{font-size:24px;top:2px;inset-inline-end:5px}
+body.ux3 .ahly-dlg-photo .ux3-nm{font-size:10px;bottom:3px}
+body.ux3 .ahly-player-photo .ahly-player-role{z-index:2}
+body.ux3 .ahly-player-en,body.ux3 .ahly-dlg-top .ahly-player-en{font-weight:800!important;letter-spacing:.2px}
+body.ux3 .ahly-dlg-top h3,body.ux3 .ahly-dlg-top .ahly-player-en,body.ux3 .ahly-dlg-top .ahly-age{color:#fff!important}
+body.ux3 .ahly-dlg-top .ahly-player-en{opacity:1!important;font-size:14px}
+body.ux3 .ahly-page[data-theme=light] .ahly-player-en{color:#2a1417!important;opacity:1!important}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-top h3,body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-top .ahly-player-en,body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-top .ahly-age,body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-top .ahly-pos{color:#fff!important;opacity:1!important}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-top .ahly-pos,body.ux3:has(.ahly-page[data-theme=light]) .ahly-dlg-top .ahly-age{background:rgba(0,0,0,.3)!important;border-radius:999px;padding:2px 10px}
+
+/* ux3 round3: score pill, buttons, contrast, dropdown */
+body.ux3 .ahly-score,body.ux3 .ahly-match-score,body.ux3 .ahly-hlast-score,body.ux3 .ahly-md-score,body.ux3 .ahly-live-score{background:linear-gradient(135deg,#c8102e,#8f0d13)!important;color:#fff!important;border:1px solid rgba(242,183,5,.55);box-shadow:0 4px 14px rgba(200,16,46,.35)!important;text-shadow:none}
+body.ux3 .ahly-score *,body.ux3 .ahly-score-dash{color:#fff!important}
+body.ux3 .ahly-score-dash{opacity:.8}
+body.ux3 .ahly-actions{display:flex!important;flex-wrap:nowrap!important;gap:10px!important;align-items:stretch}
+body.ux3 .ahly-actions>.ahly-act,body.ux3 .ahly-actions>a,body.ux3 .ahly-actions>button{flex:1 1 0!important;min-width:0;min-height:42px;box-sizing:border-box;display:inline-flex!important;align-items:center;justify-content:center;gap:6px;white-space:nowrap;padding:8px 12px!important;margin:0!important;font-size:13px!important;line-height:1.2;text-decoration:none}
+body.ux3 .ahly-link-btn,body.ux3 .ahly-act-sm{white-space:nowrap;padding:7px 16px!important;min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1.2}
+body.ux3 .ahly-chip{white-space:nowrap;padding:7px 14px;min-height:34px;box-sizing:border-box}
+body.ux3 .ahly-ticker .ahly-ticker-tag,body.ux3 .ahly-ticker-tag *{color:#fff!important;opacity:1!important}
+body.ux3 .ahly-ticker-tag{font-weight:900;text-shadow:0 1px 2px #0006}
+body.ux3 .ahly-clock{background:rgba(10,3,5,.72)!important;border:1px solid rgba(242,183,5,.35)}
+body.ux3 .ahly-clock .ahly-clock-date,body.ux3 .ahly-page[data-theme=light] .ahly-clock .ahly-clock-date{color:#f3e4e6!important;opacity:1!important}
+body.ux3 .ahly-clock .ahly-clock-time,body.ux3 .ahly-page[data-theme=light] .ahly-clock .ahly-clock-time{color:#fff!important}
+/* dropdown */
+body.ux3 .ahly-mchips.ux3-hide{display:none!important}
+.ux3-dd{position:relative;direction:rtl;margin:6px 0 12px}
+.ux3-dd>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;font:inherit;font-weight:800;font-size:14px;padding:11px 16px;border-radius:14px;border:1.5px solid rgba(242,183,5,.6);background:linear-gradient(135deg,#c8102e,#8f0d13);color:#fff;cursor:pointer;min-height:46px;box-sizing:border-box;box-shadow:0 6px 16px rgba(200,16,46,.3)}
+.ux3-dd>button b{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 9px;font-size:12px;margin-inline-start:6px}
+.ux3-dd>button svg{flex:none;transition:transform .2s}
+.ux3-dd.open>button svg{transform:rotate(180deg)}
+.ux3-dd ul{display:none;position:absolute;z-index:60;inset-inline:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;background:#0a0405;border:1.5px solid rgba(242,183,5,.6);border-radius:14px;box-shadow:0 18px 40px #000b;max-height:55vh;overflow:auto}
+.ux3-dd.open ul{display:block}
+.ux3-dd li{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:10px;color:#f3e4e6;font-weight:700;font-size:14px;cursor:pointer;min-height:42px;box-sizing:border-box}
+.ux3-dd li[aria-selected=true]{background:rgba(200,16,46,.9);color:#fff}
+.ux3-dd li b{opacity:.75;font-size:12px}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-dd ul{background:#fff;border-color:rgba(168,116,0,.6);box-shadow:0 18px 40px #0003}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-dd li{color:#2a1417}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-dd li[aria-selected=true]{background:#c8102e;color:#fff}
+
+/* ux3 round4: unified bordered tables (standings, absences), mobile-first */
+body.ux3 .ahly-table-scroll{overflow:visible!important;border:1.5px solid rgba(242,183,5,.45);border-radius:14px;overflow:hidden!important;background:#0c0507}
+body.ux3 .ahly-table,body.ux3 .r2-table{width:100%!important;border-collapse:collapse!important;table-layout:auto;font-size:12.5px;margin:0}
+body.ux3 .ahly-table th,body.ux3 .ahly-table td,body.ux3 .r2-table th,body.ux3 .r2-table td{border:1px solid rgba(255,255,255,.14)!important;padding:8px 4px!important;text-align:center;vertical-align:middle;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.35;color:#f3e4e6;background:transparent}
+body.ux3 .ahly-table thead th,body.ux3 .r2-table thead th{background:linear-gradient(135deg,#c8102e,#8f0d13)!important;color:#fff!important;font-weight:800;border-color:rgba(255,255,255,.25)!important;position:static}
+body.ux3 .ahly-table td:first-child{width:26px;font-weight:800}
+body.ux3 .ahly-table td.ahly-table-team,body.ux3 .ahly-table th:nth-child(2){text-align:start;padding-inline:8px!important;font-weight:700;min-width:84px}
+body.ux3 .ahly-table tbody tr:nth-child(even) td,body.ux3 .r2-table tbody tr:nth-child(even) td{background:rgba(255,255,255,.04)}
+body.ux3 .ahly-table tr.is-top6 td:first-child,body.ux3 .ahly-table tr.is-qual td:first-child{box-shadow:inset -4px 0 0 #f2b705}
+body.ux3 .ahly-table tr.is-ahly td{background:linear-gradient(135deg,#c8102e,#8f0d13)!important;color:#fff!important;font-weight:900;border-color:rgba(255,255,255,.3)!important}
+body.ux3 .ahly-table tr.is-ahly td *{color:#fff!important}
+body.ux3 .r2-table td:nth-child(3){text-align:start;min-width:34%}
+body.ux3 .r2-table .ahly-name-btn{font:inherit;font-weight:800;white-space:normal;text-align:center;color:inherit;background:none;border:0;padding:0}
+body.ux3 .ahly-table-scroll>table{min-width:0!important}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-table-scroll{background:#fff;border-color:rgba(168,116,0,.55)}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-table td,body.ux3:has(.ahly-page[data-theme=light]) .r2-table td{border-color:#e2d0d2!important;color:#2a1417;background:#fff}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-table tbody tr:nth-child(even) td,body.ux3:has(.ahly-page[data-theme=light]) .r2-table tbody tr:nth-child(even) td{background:#faf3f3}
+body.ux3:has(.ahly-page[data-theme=light]) .ahly-table tr.is-ahly td{background:linear-gradient(135deg,#c8102e,#8f0d13)!important;color:#fff!important}
+body.ux3 .ux3-note{margin:12px 0;padding:12px 14px;border:1.5px dashed rgba(242,183,5,.6);border-radius:14px;font-size:13px;line-height:1.6;color:#f3e4e6;background:rgba(255,255,255,.04)}
+body.ux3 .ux3-note b{color:#f2b705}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-note{color:#2a1417;background:#fff8e6;border-color:rgba(168,116,0,.6)}
+body.ux3:has(.ahly-page[data-theme=light]) .ux3-note b{color:#8f0d13}
+/* dialog header chips */
+body.ux3 .ahly-dlg-top .ahly-player-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body.ux3 .ahly-dlg-top .ahly-player-meta>*{background:rgba(0,0,0,.32)!important;color:#fff!important;border-radius:999px;padding:3px 10px;font-weight:800;opacity:1!important;white-space:nowrap}
+body.ux3 .r2-star{color:#ff6b81!important}
+body.ux3 .ahly-table td:not(.ahly-table-team),body.ux3 .ahly-table th{white-space:nowrap!important;padding:7px 2px!important;font-size:12px}
+body.ux3 .ahly-table td.ahly-table-team{font-size:12.5px;min-width:78px}
+body.ux3 .r2-table td:nth-child(2),body.ux3 .r2-table th:nth-child(2){white-space:nowrap!important;padding-inline:6px!important}
+body.ux3 .r2-table th{white-space:nowrap!important;padding-inline:4px!important}
+body.ux3 .r2-table td:nth-child(1){min-width:74px}
+body.ux3 .r2-table{table-layout:fixed!important}
+body.ux3 .r2-table th:nth-child(1){width:25%}body.ux3 .r2-table th:nth-child(2){width:16%}body.ux3 .r2-table th:nth-child(3){width:35%}body.ux3 .r2-table th:nth-child(4){width:24%}
+body.ux3 .r2-table td:nth-child(1){min-width:0}
+
+/* ux3 round5: normal square frames (uniform on all 4 sides) + clear close button */
+body.ux3 .ahly-player{border:2px solid rgba(242,183,5,.7)!important;border-radius:12px!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-player{border:2px solid rgba(200,16,46,.55)!important}
+body.ux3 .ahly-player-photo{border:3px solid #c8102e!important;border-radius:4px!important;box-shadow:none!important;margin:8px 8px 0!important;width:auto!important;box-sizing:border-box}
+body.ux3 .ahly-player.is-av-none .ahly-player-photo,body.ux3 .ahly-player.is-av-doubt .ahly-player-photo,body.ux3 .ahly-player.is-av-out .ahly-player-photo,body.ux3 .ahly-player.is-av-susp .ahly-player-photo,body.ux3 .ahly-player.is-av-other .ahly-player-photo{border-color:#c8102e!important}
+body.ux3 .ahly-dlg-photo{border:3px solid #c8102e!important;border-radius:4px!important;box-shadow:none!important;box-sizing:border-box}
+body.ux3 .ux3-photo .ux3-ov{box-shadow:none!important}
+body.ux3 .ahly-dlg-top{margin-top:50px!important}
+body.ux3 .ahly-dlg-close{top:8px!important;width:40px!important;height:40px!important;z-index:5}
+/* ux4 flags */
+img.ux4-flag{display:inline-block;width:20px;height:14px;object-fit:cover;border-radius:2px;vertical-align:-2px;margin-inline-end:6px;box-shadow:0 0 0 1px rgba(128,128,128,.45);flex:none}
+body img.ux4-flag{width:20px!important;height:14px!important;min-width:20px!important;max-width:20px!important;max-height:14px!important;display:inline-block!important;margin:0 0 0 6px!important;margin-inline-start:0!important;margin-inline-end:6px!important;vertical-align:-2px!important;border-radius:2px!important;border:0!important;float:none!important;position:static!important}
+
+/* ux5: score direction fixes — in RTL the first (home/Al Ahly) number must sit next to its team */
+.ahly-hlast-score{direction:rtl!important}
+.ahly-md-score>b[dir="ltr"]{direction:rtl!important}
+.ahly-l5-item .ahly-score{direction:rtl!important}
+.ahly-fchip em[dir="ltr"]{direction:rtl!important}
+/* ux5: team names must never clip/overlap — wrap instead of shrink */
+.ahly-hlast-teams{row-gap:4px}
+.ahly-hlast-teams>b,.ahly-hlast-teams>.ahly-score{flex:none}
+/* ux6 player links */
+.ux6-pl{cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ux6-pl:focus-visible{outline:none}
+
+/* ux7: palette button no longer covers content: slim edge handle, fades while scrolling */
+.ux3-fab{inset-inline-end:auto!important;right:auto!important;left:0!important;width:12px!important;height:44px!important;border-radius:0 12px 12px 0!important;border-left:0!important;padding:0!important;display:grid;place-items:center;opacity:.6;transition:opacity .25s,width .2s;box-shadow:2px 3px 10px #0008!important;overflow:visible}
+.ux3-fab::after{content:"";position:absolute;top:-10px;bottom:-10px;left:0;width:34px}
+.ux3-fab svg{width:9px;height:9px}
+.ux3-fab:active,.ux3-fab.ux7-open{opacity:1;width:30px!important}
+.ux3-fab:active svg,.ux3-fab.ux7-open svg{width:18px;height:18px}
+.ux3-fab.ux7-hide{opacity:0;pointer-events:none}
+.ux3-pop{inset-inline-end:auto!important;right:auto!important;left:14px!important}
+@media (prefers-reduced-motion:reduce){.ux3-fab{transition:none}}
+.ahly-avdot.is-travel{background:#22b35e}
+.ahly-avdot.is-nosquad{background:transparent!important;border-color:#8a7f82!important}
+.ahly-legend .is-travel{border-color:#22b35e}
+.ahly-legend .is-nosquad{border-color:#8a7f82}
+.ahly-formline{display:flex!important;grid-template-columns:none!important;gap:8px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.ahly-formline .ahly-fchip{flex:0 0 auto;min-width:84px;max-width:100px;padding:9px 8px 10px;gap:4px;scroll-snap-align:start;border-radius:14px}
+.ahly-formline .ahly-fchip b{width:26px;height:26px;font-size:13px}
+.ahly-formline .ahly-fchip em{font-size:12.5px}
+.ahly-formline .ahly-fchip small{font-size:11.5px;font-weight:700;line-height:1.3;max-width:none;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+.ahly-absreason{font-size:calc(12.5px * var(--ahly-fs, 1));font-weight:600;opacity:1}
+.ahly-hcard-sub{font-size:calc(12.5px * var(--ahly-fs, 1));font-weight:700}
+.ahly-av-sub{opacity:1}
+.ahly-av-note{opacity:1}
+.ft-m{opacity:.95}
+.ft-o span{opacity:.95}
+.ft-card small{opacity:.85;font-size:11.5px}
+.ahly-page .ahly-fineprint{font-size:calc(12px * var(--ahly-fs, 1));font-weight:600;opacity:1}
+.ahly-page small{font-size:calc(11.5px * var(--ahly-fs, 1));font-weight:600;opacity:.95}
+.ahly-page .ahly-numtile-sub{font-size:calc(11px * var(--ahly-fs, 1));font-weight:600;opacity:.9}
+.ahly-page .ahly-season-note{font-size:calc(11.5px * var(--ahly-fs, 1));font-weight:600}
+.ahly-page .ahly-clock-date{font-size:calc(12px * var(--ahly-fs, 1));font-weight:600;opacity:1}
+.ahly-page .ahly-htop-meta{font-size:calc(12px * var(--ahly-fs, 1));opacity:1}
+.ahly-page .ahly-pred-tag{font-size:calc(10.5px * var(--ahly-fs, 1))}
+.ahly-page .ahly-fx-comp{opacity:1}
+.ahly-page .ahly-lineup-name.is-sub{opacity:1}
+.ahly-page td{font-size:calc(12.5px * var(--ahly-fs, 1))}
+.ahly-page[data-theme="dark"] td{font-weight:500}
+.ahly-page .ahly-absname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ahly-page .ahly-fineprint,.ahly-page .fp-p{max-width:100%;overflow-wrap:break-word}
+@media(max-width:767px){
+.ahly-page .ahly-squad{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;justify-content:stretch;gap:12px}
+.ahly-page .ahly-squad>.ahly-player{width:auto!important;min-width:0}
+}
+
+/* player card consistency pass (dec3): same inner rhythm 360-412, both themes */
+@media(max-width:767px){
+  body.ux3 .ahly-page .ahly-player-body{padding:10px 10px 12px!important;gap:4px}
+  body.ux3 .ahly-page .r2-namerow{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin:0}
+  body.ux3 .ahly-page .r2-namerow .ahly-name-btn{font-size:15px;font-weight:800;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+  body.ux3 .ahly-page .ahly-player-en{font-size:11px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body.ux3 .ahly-page .ahly-player-meta{flex-wrap:nowrap!important;justify-content:flex-start;gap:6px;margin-top:2px}
+  body.ux3 .ahly-page .ahly-player-meta .ahly-pos{font-size:10.5px!important;padding:2px 8px!important;white-space:nowrap}
+  body.ux3 .ahly-page .ahly-player-meta .ahly-age{font-size:11.5px!important;white-space:nowrap;margin-inline-start:auto}
+  body.ux3 .ahly-page .ahly-player-body>.ahly-avdot{justify-self:start;margin-top:2px}
+  body.ux3 .ahly-page .ahly-player .ahly-link-btn.ahly-player-statsbtn{width:100%;margin:8px 0 0!important}
+  body.ux3 .ahly-page .ahly-player .fs-ico{width:100%;margin:8px 0 0!important;justify-content:center;min-height:34px;box-sizing:border-box}
+}
+
+/* === Squad header rework (Dec 3): dropdown filter, clear travel chip, prominent compare, coach profile === */
+.ahly-squad-filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ahly-posdd{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;color:var(--mut,#6b6f7a)}
+.ahly-posdd select{min-width:130px}
+body.ux3 .ahly-page .ahly-chip.ahly-cmp-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;max-width:100%;margin:0;padding:8px 15px;min-height:40px;box-sizing:border-box;border:1px solid #b8952a;border-radius:999px;background:linear-gradient(135deg,#f2d98a,#d9b13f);background-image:linear-gradient(135deg,#f2d98a,#d9b13f);color:#2a1e00;font:inherit;font-size:calc(13px * var(--ahly-fs, 1));font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;box-shadow:0 1px 4px rgba(170,130,25,.35);transition:transform .12s ease,box-shadow .12s ease}
+body.ux3 .ahly-page .ahly-chip.ahly-cmp-btn:active{transform:scale(.97)}
+body.ux3 .ahly-page[data-theme="dark"] .ahly-chip.ahly-cmp-btn,body.ux3 .ahly-page.theme-dark .ahly-chip.ahly-cmp-btn,body.ux3 .ahly-page[data-theme="dark"] .ahly-chip.ahly-cmp-btn:hover{background:linear-gradient(135deg,#e8c558,#caa12f);background-image:linear-gradient(135deg,#e8c558,#caa12f);color:#111;border-color:#e8c558}
+.ahly-cmp-src{font-size:.78rem;color:var(--mut,#6b6f7a);margin-top:10px;line-height:1.6}
+.r2-coachprof{margin:8px 0;border:1px solid var(--brd,rgba(0,0,0,.1));border-radius:14px;padding:8px 10px}
+.r2-coachprof summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.r2-coachprof summary::-webkit-details-marker{display:none}
+.r2-coachav{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:linear-gradient(135deg,#a50000,#7a0000);color:#ffd700;font-weight:800;font-size:.95rem;box-shadow:0 0 0 2px rgba(212,175,55,.6)}
+.r2-coachprof-t{display:flex;flex-direction:column;gap:1px}
+.r2-coachprof-t small{color:var(--mut,#6b6f7a);font-size:.78rem}
+.r2-coachbio{margin-top:8px;font-size:.85rem;line-height:1.7}
+.r2-coachbio p{margin:6px 0}
+.r2-coachbio em{color:var(--mut,#6b6f7a);font-style:normal;font-size:.75rem}
+.r2-coachnote{font-size:.75rem;color:var(--mut,#6b6f7a)}
+.ahly-squad-filters{overflow:visible;width:100%;flex-wrap:wrap}
+.ahly-posdd select{max-width:160px}
+.r2-coachprof-t b{font-size:1rem}
+@media(max-width:767px){
+  .ahly-squad-filters{justify-content:flex-start;padding-inline:2px}
+  .ahly-posdd{flex:0 1 auto;min-width:0;gap:6px}
+  .ahly-posdd select{min-width:0;width:126px;max-width:126px}
+  .ahly-squad-filters{flex-direction:column;align-items:stretch}
+  .ahly-posdd{width:100%;justify-content:space-between}
+  .ahly-posdd select{flex:1;width:auto;max-width:none}
+  .ahly-squad-filters>.ahly-chip{align-self:flex-start}
+  .ahly-squad-filters{padding-inline:10px}
+}

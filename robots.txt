@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /api/news
+Allow: /api/standings
+Allow: /a-
+Disallow: /api/
+Disallow: /s-
+Sitemap: https://www.ahlawylive.workers.dev/sitemap.xml

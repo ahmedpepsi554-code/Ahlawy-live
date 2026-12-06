@@ -1,0 +1,60 @@
+/* ahly round-2 */
+.r2-card{gap:10px}
+.r2-tag{font-size:11.5px;font-weight:900;border-radius:999px;padding:3px 10px;background:#c8102e;color:#fff}
+.r2-chips{display:flex;flex-wrap:wrap;gap:8px}
+.r2-chip{min-height:38px!important;color:inherit!important;background:#c8102e1a!important;border-color:#c8102e66!important}
+.ahly-page[data-theme=light] .r2-chip{color:#8f0d13!important}
+.r2-pill{font-size:12.5px;font-weight:700;border-radius:999px;padding:5px 12px;background:#c8102e22;border:1px solid #c8102e55}
+.r2-pill b{margin-inline-start:4px}
+.r2-sum{margin:0;font-size:14.5px;line-height:1.9}
+.r2-star{font:inherit;font-size:22px;line-height:1;background:none;border:0;color:#c8102e;cursor:pointer;padding:6px;min-width:44px;min-height:44px}
+.r2-star.is-on{color:#f2b705}
+.r2-namerow{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.r2-pinbadge{font-size:11px;font-weight:900;border-radius:999px;padding:2px 9px;background:#f2b70522;color:#b07d00;border:1px solid #f2b70588}
+.r2-livebar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;font:inherit;font-weight:800;font-size:13.5px;color:#fff;background:#140608f2;border:0;border-bottom:2px solid #c8102e;padding:8px 14px;cursor:pointer;backdrop-filter:blur(8px);text-align:start}
+.r2-livebar-sc{background:#c8102e;border-radius:8px;padding:1px 10px;font-size:16px}
+.r2-livebar em{font-style:normal;color:#ff9aa6}
+.r2-livebar small{opacity:.8;font-size:12px}
+.r2-favalert{border-color:#f2b705!important}
+.r2-pred{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.r2-pred>i{font-style:normal;font-weight:900}
+.r2-step{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:110px}
+.r2-step>div{display:flex;align-items:center;gap:10px}
+.r2-step button{width:44px;height:44px;border-radius:50%;border:1px solid #c8102e88;background:#c8102e1a;color:inherit;font-size:22px;font-weight:900;cursor:pointer}
+.r2-step button:disabled{opacity:.4;cursor:not-allowed}
+.r2-step strong{font-size:28px;min-width:30px;text-align:center}
+.r2-scorer{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700}
+.r2-predlist,.r2-gaps,.r2-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.r2-predlist li,.r2-gaps li{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:6px 0;border-bottom:1px solid #c8102e22}
+.r2-gaps li.is-tight b{color:#c8102e}
+.r2-links a{color:inherit;font-size:13px;text-decoration:underline}
+.r2-coachrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid #c8102e22}
+.r2-coachrow small{display:block;font-size:12px;opacity:.75;max-width:48ch}
+.r2-coachrec{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:700;align-items:center}
+.r2-det summary{cursor:pointer;font-weight:900;font-size:15px;min-height:44px;display:flex;align-items:center}
+.r2-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.r2-tile{display:flex;flex-direction:column;gap:2px;border:1px solid #c8102e33;border-radius:14px;padding:10px;background:#c8102e0f}
+.r2-tile b{font-size:22px}.r2-tile span{font-size:12px;font-weight:700}.r2-tile small{font-size:11px;opacity:.7}
+.r2-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.r2-table th,.r2-table td{padding:7px 6px;text-align:start;border-bottom:1px solid #c8102e22;white-space:nowrap}
+.r2-table tr.is-bad td{color:#ff7b88}
+.r2-kw{display:flex;flex-direction:column;gap:8px}.r2-kwrow{display:flex;gap:8px}.r2-kwrow input{flex:1}
+/* reading modes */
+.ahly-page[data-ls="1"] .ahly-item-title,.ahly-page[data-ls="1"] .r2-sum,.ahly-page[data-ls="1"] .ahly-htop-title{line-height:2.2;letter-spacing:.01em}
+.ahly-page[data-bold="1"]{font-weight:600}
+.ahly-page[data-bold="1"] .ahly-item-title{font-weight:900}
+.ahly-page[data-focus="1"] .ahly-watermark,.ahly-page[data-focus="1"] .ahly-hero2-img,.ahly-page[data-focus="1"] .ahly-ticker,.ahly-page[data-focus="1"] .ahly-strip,.ahly-page[data-focus="1"] .ahly-wa,.ahly-page[data-focus="1"] .ahly-hero2-shade{display:none}
+.ahly-page[data-focus="1"] .ahly-hero2{min-height:0;background:none}
+.ahly-page[data-focus="1"] .ahly-item{box-shadow:none}
+
+/* Keep source-health and non-news data-source details out of the rendered UI. */
+.ahly-abssrc,.ahly-abssrc-list,.ahly-psrc,.r2-links a,.ahly-av-src{display:none!important}
+/* Additional non-news source references */
+.ahly-top-meta span:last-child{display:none!important}
+.r2-links{display:none!important}
+/* hide any news-source label or attribution outside the news area */
+.ahly-content .ahly-source:not(.ahly-item .ahly-source),.ahly-content .ahly-top-meta,.ahly-content .ahly-top-count,.ahly-content .ahly-psrc,.ahly-content .ahly-av-src,.ahly-content .ahly-abssrc,.ahly-content .ahly-abssrc-list,.ahly-content .r2-links{display:none!important}
+
+/* v2 */
+
+/* v4 */

@@ -1,0 +1,95 @@
+/* fix-ui · 2026-12-05 · public UI pass
+   1) text floor   2) tap targets   3) yellow -> red   4) ticker edges/motion   5) absence rows
+   Loaded last so it wins the cascade. Each block is independent and reversible. */
+
+/* 1) text floor: 11 and 11.5px meta text reads too small on a phone.
+      Body copy 13px, meta 12px, with the muted colours lifted for contrast. */
+body.ux3 .ahly-page small,
+body.ux3 .ahly-page em{font-size:12px!important;line-height:1.5}
+body.ux3 .ahly-page .ahly-htop-meta,
+body.ux3 .ahly-page .ahly-numtile-label,
+body.ux3 .ahly-page .ahly-numtile-sub,
+body.ux3 .ahly-page .ahly-mm-label,
+body.ux3 .ahly-page .ahly-fineprint,
+body.ux3 .ahly-page .ahly-section-count,
+body.ux3 .ahly-page .ahly-clock-date,
+body.ux3 .ahly-page .ahly-season-note,
+body.ux3 .ahly-page .ahly-l5-label,
+body.ux3 .ahly-page .ahly-res-badge{font-size:12px!important;line-height:1.5}
+body.ux3 .ahly-page .ahly-numtile-label,
+body.ux3 .ahly-page .ahly-numtile-sub,
+body.ux3 .ahly-page .ahly-mm-label{color:#cdb8bb!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-numtile-label,
+body.ux3 .ahly-page[data-theme=light] .ahly-numtile-sub,
+body.ux3 .ahly-page[data-theme=light] .ahly-mm-label{color:#6b5557!important}
+
+/* 2) tap targets: 44px minimum on the controls that were 32-42px tall.
+      Invisible hit-area expansion for the thin sections handle. */
+body.ux3 .ahly-page .ahly-act{min-height:44px!important}
+body.ux3 .ahly-page .ahly-link-btn{min-height:44px!important;display:inline-flex!important;align-items:center;justify-content:center}
+body.ux3 .ahly-page .ahly-absname{min-height:40px!important;display:flex;align-items:center;padding:2px 0}
+body.ux3 .ahly-rail-handle{position:relative}
+body.ux3 .ahly-rail-handle::after{content:'';position:absolute;top:-21px;bottom:-21px;right:0;left:-28px}
+
+/* 3) yellow -> red: he asked for the gold accents off the public chrome. */
+body.ux3 .ahly-page .ahly-ticker,
+body.ux3 .ahly-page .ahly-clock{border-color:rgba(200,16,46,.45)!important}
+body.ux3 .ahly-page .ahly-score,
+body.ux3 .ahly-page .ahly-hlast-score{border-color:rgba(200,16,46,.55)!important}
+body.ux3 .ahly-page .ahly-home-block{border-color:rgba(200,16,46,.22)!important}
+body.ux3 .ahly-page .ahly-link-btn{border-color:rgba(200,16,46,.6)!important}
+body.ux3 .ahly-theme{border-color:rgba(200,16,46,.5)!important}
+body.ux3 .ahly-theme svg{stroke:#ffd9dd!important}
+body.ux3 .ahly-page[data-theme=light] .ahly-theme svg{stroke:#8f0d13!important}
+
+/* 4) ticker: fade the clipped edges, pause while touched or hovered,
+      and respect a reduced-motion preference. */
+body.ux3 .ahly-ticker{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent);
+}
+body.ux3 .ahly-ticker:hover *,
+body.ux3 .ahly-ticker:active *{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){
+  body.ux3 .ahly-page *,
+  body.ux3 .ahly-ticker *{animation:none!important;transition:none!important}
+}
+
+/* 5) absence rows: name on its own line, reason muted under it, source at the edge,
+      one height for every row so the list reads as a list. */
+body.ux3 .ahly-page .ahly-absrow{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  grid-template-areas:"name src" "reason src"!important;
+  align-items:center;
+  column-gap:8px;
+  row-gap:2px;
+  min-height:58px;
+  padding:8px 12px!important;
+}
+body.ux3 .ahly-page .ahly-absname{grid-area:name;justify-self:start;font-weight:800;text-align:start}
+body.ux3 .ahly-page .ahly-absreason{
+  grid-area:reason;
+  font-size:12.5px!important;
+  line-height:1.45;
+  color:#cdb8bb!important;
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+}
+body.ux3 .ahly-page[data-theme=light] .ahly-absreason{color:#6b5557!important}
+body.ux3 .ahly-page .ahly-av-src{grid-area:src;align-self:center}
+
+/* 1b) the last few 11px labels */
+body.ux3 .ahly-page .ahly-strip-label,
+body.ux3 .ahly-page .r2-tag,
+body.ux3 .ahly-page .ahly-act{font-size:12px!important}
+body.ux3 .ahly-page .ahly-bnav-dot{font-size:11px!important}
+
+/* 5b) one row height for every absence row: the reason never runs past two lines */
+body.ux3 .ahly-page .ahly-absreason{
+  display:-webkit-box!important;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden!important;
+}

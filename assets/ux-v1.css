@@ -1,0 +1,92 @@
+/* ahly ux pack v1 */
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 5px #c8102e}
+.ahly-page[data-theme=light] :focus-visible{outline-color:#c8102e;box-shadow:0 0 0 5px #fff}
+/* 1 + 3: nav */
+@media(max-width:767px){
+ .ahly-tabs-top{display:none}
+ .ahly-page{padding-bottom:128px}
+ .ahly-hero2{min-height:230px;padding:14px}
+ .ahly-hero2-main{gap:10px}
+ .ahly-crest2{width:64px;height:64px}
+ .ahly-title2{font-size:24px}
+ .ahly-bnav{background:#1e080bb8}
+ .ahly-ticker-item{white-space:normal;min-width:260px;max-width:78vw;align-items:flex-start;padding:6px 14px}
+ .ahly-ticker-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.6}
+ .ahly-ticker{min-height:56px}
+}
+.ahly-ticker-item{white-space:normal;min-width:260px;max-width:420px;align-items:flex-start;padding:6px 18px}
+.ahly-ticker-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6}
+/* 5 + 6: squad photos + balanced grid */
+.ahly-squad{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.ahly-player{width:calc(50% - 6px)}
+@media(min-width:640px){.ahly-player{width:calc(33.333% - 8px)}}
+@media(min-width:900px){.ahly-player{width:calc(25% - 9px)}}
+.ahly-player-photo{aspect-ratio:1/1;background:linear-gradient(160deg,#6d070d,#2a0508)}
+.ahly-player-photo img{object-fit:cover;object-position:center 12%;filter:saturate(.95) contrast(1.03)}
+/* 11: availability dot */
+.ahly-avdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-top:6px;border:2px solid #fff;box-shadow:0 0 0 1px #0004;background:#22b35e}
+.ahly-avdot.is-doubt{background:#f2c200}.ahly-avdot.is-out,.ahly-avdot.is-susp{background:#e0233f}.ahly-avdot.is-other{background:#8a7a7c}
+/* 8: table */
+.ahly-table-scroll{overflow:visible}
+.ahly-table{min-width:0;table-layout:auto;font-size:calc(11.5px * var(--ahly-fs,1))}
+.ahly-table th,.ahly-table td{padding:7px 2px}
+.ahly-table td.ahly-table-team{white-space:normal;min-width:84px;line-height:1.35}
+.ahly-table thead th{position:sticky;top:0;background:#fff;z-index:3}
+.ahly-page[data-theme=dark] .ahly-table thead th{background:#1d1315}
+.ahly-table tr.is-ahly td{background:#c8102e!important;color:#fff!important}
+.ahly-table tr.is-ahly td:first-child{box-shadow:inset -4px 0 #fff}
+.ahly-table tr.is-top6 td:first-child{box-shadow:inset -4px 0 #c8102e}
+.ahly-table tr.is-qual td:first-child{box-shadow:inset -4px 0 #fff}
+/* 9: results palette red/white/grey */
+.ahly-l5-item.is-win b,.ahly-fchip.is-W b{background:#fff;color:#8f0d13;border:2px solid #c8102e}
+.ahly-l5-item.is-draw b,.ahly-fchip.is-D b{background:#6b5557;color:#fff}
+.ahly-l5-item.is-loss b,.ahly-fchip.is-L b{background:#c8102e;color:#fff}
+.ahly-res-badge.is-win{background:#fff;color:#8f0d13;border:1.5px solid #c8102e}
+.ahly-res-badge.is-draw{background:#6b5557}
+.ahly-page[data-theme=dark] .ahly-match.is-win .ahly-match-score{color:#fff}
+.ahly-ticker-item.is-cat-matches em,.ahly-page .ahly-cat-tag.is-cat-matches{background:#3b2a2c;color:#fff}
+/* 10: player data box */
+.ahly-pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 4px}
+.ahly-pcell{background:rgba(127,127,127,.12);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.ahly-pcell-l{font-size:11.5px;opacity:.75;display:flex;align-items:center;gap:5px}
+.ahly-pcell b{font-size:15px}
+.ahly-psrc{margin:4px 0 0;font-size:11.5px;opacity:.85;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+/* 12 squad search */
+.ahly-squad-search{width:100%;margin-top:10px}
+/* top8 + charts */
+.ahly-top8-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ahly-top8-list li{display:flex;align-items:center;gap:10px;background:rgba(127,127,127,.12);border-radius:12px;padding:7px 12px}
+.ahly-top8-list li b{margin-inline-start:auto;font-size:16px}
+.ahly-top8-rank{width:24px;height:24px;border-radius:50%;background:#c8102e;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.ahly-chart{width:100%;height:auto;color:inherit;display:block;margin:6px 0}
+.ahly-bars{display:flex;gap:6px;align-items:flex-end;height:120px;margin-top:8px}
+.ahly-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;min-width:0}
+.ahly-bar-pair{flex:1;width:100%;display:flex;gap:2px;align-items:flex-end;justify-content:center}
+.ahly-bar-pair i{display:block;width:42%;min-height:3px;border-radius:4px 4px 0 0}
+.ahly-bar-pair i.is-for{background:#c8102e}.ahly-bar-pair i.is-against{background:#8a7a7c}
+.ahly-bar-col small{font-size:10px;opacity:.8;direction:ltr}
+/* 14/15 */
+.ahly-activef{position:sticky;top:6px;z-index:6;display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#140608e6;border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 10px;font-size:12px;font-weight:700;color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ahly-page[data-theme=light] .ahly-activef{background:#fffffff0;color:#3a2225;border-color:#ead8da}
+.ahly-fpill{font:inherit;font-size:12px;font-weight:800;border-radius:999px;border:1px solid #ffffff66;background:#c8102e;color:#fff;padding:3px 10px;cursor:pointer}
+.ahly-fpill.is-clear{background:transparent;border-color:currentColor;color:inherit}
+/* 17 saved */
+.ahly-savedbtn{position:relative}
+.ahly-badge-n{position:absolute;top:-4px;inset-inline-start:-4px;min-width:18px;height:18px;border-radius:9px;background:#fff;color:#c8102e;font-size:11px;display:grid;place-items:center;padding:0 4px}
+/* 23 banner + nav dot */
+.ahly-newbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;color:#8f0d13;border-radius:14px;padding:9px 12px;font-size:13px;font-weight:700;box-shadow:0 6px 18px #0004}
+.ahly-newbanner-btns{display:flex;gap:6px}
+.ahly-newbanner button{font:inherit;font-weight:800;border:0;border-radius:999px;background:#c8102e;color:#fff;padding:4px 12px;cursor:pointer}
+.ahly-newbanner button[aria-label]{background:#eee;color:#444}
+.ahly-bnav-btn{position:relative}
+.ahly-bnav-dot{position:absolute;top:4px;inset-inline-end:14%;min-width:17px;height:17px;border-radius:9px;background:#fff;color:#c8102e;font-style:normal;font-size:10.5px;font-weight:900;display:grid;place-items:center;padding:0 4px}
+/* 13 top btn + toast */
+.ahly-totop{position:fixed;inset-inline-start:14px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:30;width:44px;height:44px;border-radius:50%;border:1px solid #ffffff66;background:#c8102e;color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px #0006;cursor:pointer}
+.ahly-totop svg{width:22px;height:22px}
+#ahly-toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#140608;color:#fff;border:1px solid #ffffff55;border-radius:14px;padding:10px 16px;font:700 14px Cairo,sans-serif;z-index:60;max-width:88vw;text-align:center;transition:opacity .25s,transform .25s}
+#ahly-toast.is-on{opacity:1;transform:translate(-50%,0)}
+/* 26 */
+.ahly-season-info summary{cursor:pointer;list-style:none;display:inline-block;font-size:15px;opacity:.8;padding:2px 6px}
+.ahly-season-info summary::-webkit-details-marker{display:none}
+.ahly-season-top{align-items:center}
+@media(prefers-reduced-motion:reduce){.ahly-ticker-track{animation:none!important}}
